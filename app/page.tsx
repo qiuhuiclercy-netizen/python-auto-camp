@@ -1,0 +1,363 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+type Lesson = {
+  day: number;
+  date: string;
+  title: string;
+  level: string;
+  duration: string;
+  goal: string;
+  concepts: { name: string; plain: string }[];
+  code: string;
+  exercises: string[];
+  project: string;
+  deliverable: string;
+  feynman: string;
+  review: string[];
+  light?: boolean;
+  play?: boolean;
+};
+
+const lessons: Lesson[] = [
+  {
+    day: 1, date: "8月12日 · 周三", title: "Python 基础与数据容器", level: "起点", duration: "145 分钟",
+    goal: "看懂最基础的 Python 代码，并用变量、列表和字典表示一批文件。",
+    concepts: [
+      { name: "变量", plain: "给一份数据贴上名字。project_name 就像写在收纳盒外面的标签。" },
+      { name: "数据类型", plain: "文字用 str，整数用 int，小数用 float，是/否用 bool。" },
+      { name: "列表与字典", plain: "列表装一批同类数据；字典描述一条数据的多个属性。" },
+    ],
+    code: `project = "Python自动化"\nfiles = [\n    {"name": "sales.xlsx", "type": "excel"},\n    {"name": "photo.jpg", "type": "image"}\n]\n\nprint(f"{project}：共 {len(files)} 个文件")`,
+    exercises: ["创建4种类型的变量并打印", "生成 task_001 格式的任务编号", "建立5个文件名的列表", "用字典描述一个Excel文件", "遍历列表输出‘准备处理’"],
+    project: "自动文件名生成器＋文件清单统计器",
+    deliverable: "≥50行代码；7条测试数据；新增 text 和 json 两类统计；解决1个报错。",
+    feynman: "为什么批量任务经常使用“列表里面放字典”？请举一个生活例子和一个自动化例子。",
+    review: ["变量和数据有什么区别？", "list 与 dict 分别适合保存什么？", "为什么数字和文字不能直接相加？"],
+  },
+  {
+    day: 2, date: "8月13日 · 周四", title: "条件、循环与函数", level: "基础", duration: "145 分钟",
+    goal: "让程序自动判断、重复处理，并把步骤封装成可以反复调用的小工具。",
+    concepts: [
+      { name: "if", plain: "像分拣员：满足条件走这条路，否则走另一条路。" },
+      { name: "for", plain: "把同一件事依次应用到列表中的每一项。" },
+      { name: "函数", plain: "一台有入口和出口的小机器：参数是原料，return 是成品。" },
+    ],
+    code: `def get_file_type(name):\n    if name.endswith(".xlsx"):\n        return "excel"\n    return "other"\n\nfor name in ["a.xlsx", "b.pdf"]:\n    print(name, get_file_type(name))`,
+    exercises: ["判断分数是否合格", "循环输出5个文件名", "跳过临时文件", "写一个生成文件名的函数"],
+    project: "把第1天统计器拆成 get_file_type、count_files、print_summary、main 等5个函数",
+    deliverable: "≥5个函数；处理20个文件名；每个函数只有一个职责。",
+    feynman: "print 和 return 有什么区别？如果函数只有 print，会给后续处理带来什么困难？",
+    review: ["不看代码写出一个 if", "for 循环中的单个变量代表什么？", "函数的输入、处理、输出分别在哪里？"],
+  },
+  {
+    day: 3, date: "8月14日 · 周五", title: "文件路径与异常处理", level: "基础", duration: "145 分钟",
+    goal: "安全地查看和整理文件，并让脚本遇到错误时给出清楚提示。",
+    concepts: [
+      { name: "Path", plain: "Python 里的智能路径对象，可以拼接路径、检查存在性和读取后缀。" },
+      { name: "异常", plain: "程序运行时发生的意外；try/except 是预先准备的应急方案。" },
+      { name: "dry run", plain: "只展示准备做什么，不真正移动文件，是自动化的安全预演。" },
+    ],
+    code: `from pathlib import Path\n\ndef list_files(folder):\n    try:\n        return list(Path(folder).iterdir())\n    except FileNotFoundError:\n        print("找不到文件夹")\n        return []`,
+    exercises: ["创建 input 和 output 文件夹", "列出目录内容", "只筛选 .xlsx", "捕获不存在路径"],
+    project: "文件批量整理器最小版",
+    deliverable: "支持4类文件；默认 dry_run；忽略隐藏文件；测试1个错误路径。",
+    feynman: "为什么自动化脚本不能一上来就移动真实文件？",
+    review: ["相对路径与绝对路径是什么？", "Path.exists() 返回什么？", "except 什么时候执行？"],
+  },
+  {
+    day: 4, date: "8月15日 · 周六", title: "轻学习：配置、CSV 与日志", level: "复习日", duration: "120 分钟",
+    goal: "让文件整理器无需改代码就能调整规则，并留下可追踪的运行记录。",
+    concepts: [
+      { name: "JSON 配置", plain: "把容易变化的规则放到程序外面。" },
+      { name: "CSV 报告", plain: "用表格记录每个文件做了什么、成功还是失败。" },
+      { name: "日志", plain: "程序的运行日记，用于事后定位问题。" },
+    ],
+    code: `import json\nimport logging\n\nwith open("config.json", encoding="utf-8") as f:\n    config = json.load(f)\n\nlogging.info("配置加载完成")`,
+    exercises: ["复述前3天各1个知识点", "读取JSON配置", "输出一行CSV报告"],
+    project: "升级文件整理器：config.json＋report.csv＋automation.log",
+    deliverable: "三种文件均成功生成；只改配置即可增加分类；16:30前结束。",
+    feynman: "配置、日志和代码为什么要分开？",
+    review: ["重写一个函数", "解释 dry_run", "指出配置和业务逻辑的边界"], light: true,
+  },
+  {
+    day: 5, date: "8月16日 · 周日", title: "游玩日：5分钟提取练习", level: "休息", duration: "5 分钟",
+    goal: "不写代码，只通过主动回忆加固记忆。",
+    concepts: [{ name: "主动提取", plain: "先不看答案，逼大脑从记忆里把知识取出来；想不起来再查看。" }],
+    code: `# 今天不写代码，安心休息。`,
+    exercises: ["口头说出函数的输入—处理—输出"],
+    project: "无",
+    deliverable: "完成5分钟口述；11:00出发；晚归不补课。",
+    feynman: "把函数解释成一台机器，讲给完全没学过编程的人听。",
+    review: ["参数是什么？", "return 是什么？"], play: true,
+  },
+  {
+    day: 6, date: "8月17日 · 周一", title: "Excel 数据清洗", level: "自动化", duration: "145 分钟",
+    goal: "用 pandas 读取、检查、清洗并导出100行表格数据。",
+    concepts: [
+      { name: "DataFrame", plain: "进入 Python 后的一张二维表：有行、有列、可筛选。" },
+      { name: "空值", plain: "本该有数据的位置为空，需要删除、填充或标记。" },
+      { name: "去重", plain: "先确定哪些字段代表同一条业务记录，再删除重复。" },
+    ],
+    code: `import pandas as pd\n\ndf = pd.read_excel("input.xlsx")\ndf["姓名"] = df["姓名"].str.strip()\ndf = df.drop_duplicates()\ndf.to_excel("output.xlsx", index=False)`,
+    exercises: ["读取并显示前5行", "统计空值", "筛选一列", "新增处理状态列"],
+    project: "Excel 数据清洗器",
+    deliverable: "处理100行；统计空值与重复值；保留全部必要字段；不覆盖原文件。",
+    feynman: "Excel 进入 Python 后发生了什么？DataFrame 和工作表有什么异同？",
+    review: ["读取—处理—保存三段分别是什么？", "为什么去重前要确认业务主键？"],
+  },
+  {
+    day: 7, date: "8月18日 · 周二", title: "批量合并 Excel", level: "自动化", duration: "145 分钟",
+    goal: "批量读取多个Excel，处理字段差异并生成可审计的合并报告。",
+    concepts: [
+      { name: "批量读取", plain: "先找到所有目标文件，再逐个读取，单个失败不能中断全部。" },
+      { name: "concat", plain: "把结构相近的多张表纵向接在一起。" },
+      { name: "来源追踪", plain: "给每行加来源文件，出错时能反查。" },
+    ],
+    code: `frames = []\nfor path in input_dir.glob("*.xlsx"):\n    df = pd.read_excel(path)\n    df["来源文件"] = path.name\n    frames.append(df)\nresult = pd.concat(frames, ignore_index=True)`,
+    exercises: ["遍历3个Excel", "增加来源文件列", "检查字段集合"],
+    project: "批量 Excel 合并器",
+    deliverable: "≥3个输入；输出合并结果、异常数据、处理报告3个工作表。",
+    feynman: "多个Excel从文件夹进入最终工作簿，中间经历了哪些步骤？",
+    review: ["concat 的输入是什么？", "为什么保留来源文件？", "空文件应该进入哪里？"],
+  },
+  {
+    day: 8, date: "8月19日 · 周三", title: "API 与 JSON 数据", level: "联网自动化", duration: "145 分钟",
+    goal: "理解请求—响应流程，下载 JSON 并安全转换为 CSV。",
+    concepts: [
+      { name: "API", plain: "两个程序约定好的服务窗口：你按格式提交请求，它按格式返回数据。" },
+      { name: "状态码", plain: "响应的快速体检结果；200通常成功，4xx多为请求问题，5xx多为服务问题。" },
+      { name: "超时", plain: "最多等待多久，避免脚本永久卡住。" },
+    ],
+    code: `import requests\n\nresponse = requests.get(url, timeout=10)\nresponse.raise_for_status()\ndata = response.json()`,
+    exercises: ["发起GET请求", "打印状态码", "提取一个字段", "保存原始JSON"],
+    project: "API 数据下载器",
+    deliverable: "保存 raw.json 和 result.csv；处理超时、非JSON、字段缺失3类错误。",
+    feynman: "浏览器访问网页和 Python 调用 API 有什么相似之处？",
+    review: ["请求包含什么？", "响应包含什么？", "为什么必须设置 timeout？"],
+  },
+  {
+    day: 9, date: "8月20日 · 周四", title: "批量 API、重试与断点续跑", level: "可靠性", duration: "145 分钟",
+    goal: "让50条任务中的个别失败不影响整体，并能从中断处继续。",
+    concepts: [
+      { name: "重试", plain: "只对可能短暂恢复的错误再尝试，并限制次数。" },
+      { name: "任务状态", plain: "每条任务保存成功、失败、原因和处理时间。" },
+      { name: "断点续跑", plain: "重新运行时跳过已经成功的任务。" },
+    ],
+    code: `for task in tasks:\n    if task["id"] in completed_ids:\n        continue\n    for attempt in range(3):\n        try:\n            result = call_api(task)\n            break\n        except TimeoutError:\n            pass`,
+    exercises: ["为每条任务分配ID", "记录成功与失败", "实现最多3次循环"],
+    project: "50条任务批量 API 处理器",
+    deliverable: "45条成功＋5条故意失败；单条失败不中断；二次运行跳过成功项。",
+    feynman: "为什么‘全部重新运行’不是可靠的批处理策略？",
+    review: ["哪些错误值得重试？", "如何证明没有漏任务？", "ID为什么重要？"],
+  },
+  {
+    day: 10, date: "8月21日 · 周五", title: "浏览器自动化基础", level: "网页自动化", duration: "145 分钟",
+    goal: "让浏览器自动打开页面、定位元素、填写表单、读取结果并截图。",
+    concepts: [
+      { name: "元素", plain: "网页中的输入框、按钮、链接和表格。" },
+      { name: "选择器", plain: "告诉程序要操作页面上的哪一个元素。" },
+      { name: "等待", plain: "网页加载有时间差，必须等目标出现再操作。" },
+    ],
+    code: `from playwright.sync_api import sync_playwright\n\nwith sync_playwright() as p:\n    page = p.chromium.launch().new_page()\n    page.goto(url)\n    page.fill("#name", "测试用户")\n    page.click("button[type=submit]")`,
+    exercises: ["打开测试页", "读取标题", "填写输入框", "点击并截图"],
+    project: "CSV 驱动的网页表单填写器",
+    deliverable: "处理10条测试数据；每条记录状态、页面反馈、截图路径和失败原因。",
+    feynman: "浏览器自动化是怎样‘看见’输入框和按钮的？",
+    review: ["定位、等待、操作的顺序是什么？", "为什么不推荐固定等待5秒？"],
+  },
+  {
+    day: 11, date: "8月22日 · 周六", title: "轻学习：增强网页脚本稳定性", level: "复习日", duration: "120 分钟",
+    goal: "通过故障演练，让浏览器脚本失败时可定位、可恢复。",
+    concepts: [
+      { name: "显式等待", plain: "等待一个明确条件，而不是盲等固定秒数。" },
+      { name: "失败截图", plain: "保留失败现场，快速判断页面处于什么状态。" },
+      { name: "选择器配置", plain: "页面变动时只改配置，不改核心流程。" },
+    ],
+    code: `try:\n    page.locator("#submit").click(timeout=5000)\nexcept Exception as error:\n    page.screenshot(path=f"failed/{task_id}.png")\n    save_failure(task_id, str(error))`,
+    exercises: ["制造页面延迟", "使用错误选择器", "模拟不可点击按钮"],
+    project: "升级浏览器脚本：超时＋失败截图＋断点续跑",
+    deliverable: "覆盖3种故障；成功失败分开记录；完成1次断点续跑。",
+    feynman: "网页自动化为什么比本地文件脚本更容易失败？",
+    review: ["失败现场要保存什么？", "稳定选择器有什么特征？"], light: true,
+  },
+  {
+    day: 12, date: "8月23日 · 周日", title: "游玩日：API 流程回忆", level: "休息", duration: "5 分钟",
+    goal: "用一段完整口述保持 API 知识的提取强度。",
+    concepts: [{ name: "请求链路", plain: "任务数据 → 请求 → 状态码 → JSON → 校验 → 保存。" }],
+    code: `# 今天不写代码，回忆完整流程即可。`,
+    exercises: ["不看资料说出 API 请求到保存的6个步骤"],
+    project: "无",
+    deliverable: "5分钟回忆完成；全天游玩；晚归直接休息。",
+    feynman: "把 API 解释成餐厅点餐窗口，分别对应请求、参数、状态码和响应。",
+    review: ["超时在哪里处理？", "原始响应为什么要保留？"], play: true,
+  },
+  {
+    day: 13, date: "8月24日 · 周一", title: "命令行、SQLite 与工程化", level: "工程化", duration: "145 分钟",
+    goal: "把单文件脚本整理成别人也能安装、运行、测试的项目。",
+    concepts: [
+      { name: "argparse", plain: "运行脚本时从命令行传入文件和配置，不把路径写死。" },
+      { name: "SQLite", plain: "一个本地数据库文件，适合保存任务状态。" },
+      { name: "测试", plain: "用固定输入检查程序是否给出预期输出。" },
+    ],
+    code: `import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument("--input", required=True)\nargs = parser.parse_args()\nprint(args.input)`,
+    exercises: ["增加输入参数", "建立任务表", "写一个正常测试和一个异常测试"],
+    project: "把旧脚本改造成 loader、processor、exporter、logger 四模块项目",
+    deliverable: "4个模块；5个测试；SQLite状态；README可让新人独立运行。",
+    feynman: "配置文件、命令行参数、数据库和日志各自负责什么？",
+    review: ["为什么不把路径写死？", "测试如何帮助重构？", "任务状态为什么适合数据库？"],
+  },
+  {
+    day: 14, date: "8月25日 · 周二", title: "综合毕业项目", level: "毕业", duration: "180 分钟",
+    goal: "把两周能力组合成一条可运行、可追踪、可恢复的自动化流水线。",
+    concepts: [
+      { name: "流水线", plain: "输入、校验、处理、重试、保存、报告按顺序连接。" },
+      { name: "可审计", plain: "任何结果都能通过任务ID、原始响应和日志追溯。" },
+      { name: "验收", plain: "用明确数字证明脚本完成了什么，没有漏掉什么。" },
+    ],
+    code: `def main():\n    tasks = load_tasks()\n    valid, invalid = validate(tasks)\n    results = process_with_retry(valid)\n    save_results(results, invalid)\n    print_summary(tasks, results, invalid)`,
+    exercises: ["画出输入—处理—输出图", "准备4类测试数据", "检查ID和数量对齐"],
+    project: "100条任务的自动化数据处理流水线",
+    deliverable: "80正常＋10重复＋5缺字段＋5失败；≥8个测试；无明文密钥；README完整。",
+    feynman: "从一条输入开始，完整讲清它如何走到最终报告，并说明每个失败点怎样被发现。",
+    review: ["哪些证据证明结果可信？", "如何安全重跑？", "怎样让另一个人复现？"],
+  },
+];
+
+const storageKey = "py-auto-camp-v1";
+
+export default function Home() {
+  const [activeDay, setActiveDay] = useState(1);
+  const [completed, setCompleted] = useState<number[]>([]);
+  const [checks, setChecks] = useState<Record<string, boolean>>({});
+  const [notes, setNotes] = useState<Record<number, string>>({});
+  const [feynman, setFeynman] = useState<Record<number, string>>({});
+  const [hydrated, setHydrated] = useState(false);
+  const lesson = lessons[activeDay - 1];
+
+  useEffect(() => {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        setCompleted(data.completed ?? []);
+        setChecks(data.checks ?? {});
+        setNotes(data.notes ?? {});
+        setFeynman(data.feynman ?? {});
+        setActiveDay(data.activeDay ?? 1);
+      } catch { /* keep a clean start */ }
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem(storageKey, JSON.stringify({ activeDay, completed, checks, notes, feynman }));
+  }, [activeDay, completed, checks, notes, feynman, hydrated]);
+
+  const progress = Math.round((completed.length / lessons.length) * 100);
+  const exerciseDone = lesson.exercises.filter((_, i) => checks[`${lesson.day}-${i}`]).length;
+  const allDone = exerciseDone === lesson.exercises.length && Boolean(feynman[lesson.day]?.trim());
+  const nextReview = useMemo(() => lessons.filter(l => completed.includes(l.day)).slice(-3).reverse(), [completed]);
+
+  function finishLesson() {
+    if (!allDone) return;
+    setCompleted(prev => prev.includes(lesson.day) ? prev : [...prev, lesson.day]);
+    if (activeDay < lessons.length) setActiveDay(activeDay + 1);
+  }
+
+  return (
+    <main className="app-shell">
+      <aside className="sidebar">
+        <div className="brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14天</small></div></div>
+        <div className="progress-card">
+          <div className="progress-head"><span>总体进度</span><strong>{progress}%</strong></div>
+          <div className="progress-track"><i style={{ width: `${progress}%` }} /></div>
+          <small>{completed.length} / 14 天完成</small>
+        </div>
+        <nav aria-label="课程目录">
+          {lessons.map(item => (
+            <button key={item.day} className={`lesson-link ${activeDay === item.day ? "active" : ""} ${completed.includes(item.day) ? "done" : ""}`} onClick={() => setActiveDay(item.day)}>
+              <span>{completed.includes(item.day) ? "✓" : String(item.day).padStart(2, "0")}</span>
+              <div><strong>{item.title}</strong><small>{item.date}</small></div>
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <section className="workspace">
+        <header className="topbar">
+          <div><span className="eyebrow">DAY {lesson.day} · {lesson.level}</span><h1>{lesson.title}</h1><p>{lesson.date} · 预计 {lesson.duration}</p></div>
+          <div className="day-score"><strong>{exerciseDone}/{lesson.exercises.length}</strong><span>练习完成</span></div>
+        </header>
+
+        <section className={`mission ${lesson.play ? "play" : lesson.light ? "light" : ""}`}>
+          <div><span>今天只需要做到</span><h2>{lesson.goal}</h2></div>
+          <div className="mission-tag">{lesson.play ? "轻松回忆" : lesson.light ? "低负担学习" : "输入 → 练习 → 项目"}</div>
+        </section>
+
+        <div className="content-grid">
+          <div className="main-column">
+            <section className="panel">
+              <div className="section-title"><span>01</span><div><h2>先听懂，再记术语</h2><p>每个概念都先用生活语言解释</p></div></div>
+              <div className="concept-grid">
+                {lesson.concepts.map(c => <article key={c.name}><strong>{c.name}</strong><p>{c.plain}</p></article>)}
+              </div>
+            </section>
+
+            <section className="panel code-panel">
+              <div className="section-title"><span>02</span><div><h2>跟着敲一遍</h2><p>先运行，再逐行修改</p></div></div>
+              <div className="code-head"><span>today.py</span><button onClick={() => navigator.clipboard.writeText(lesson.code)}>复制代码</button></div>
+              <pre><code>{lesson.code}</code></pre>
+              <div className="code-tip"><b>零基础提示</b>：不要整段背诵。每运行成功一次，就修改一个变量，观察输出怎么变化。</div>
+            </section>
+
+            <section className="panel">
+              <div className="section-title"><span>03</span><div><h2>小练习清单</h2><p>点击完成，进度会自动保存在当前设备</p></div></div>
+              <div className="check-list">
+                {lesson.exercises.map((item, i) => {
+                  const id = `${lesson.day}-${i}`;
+                  return <label key={id}><input type="checkbox" checked={Boolean(checks[id])} onChange={e => setChecks({ ...checks, [id]: e.target.checked })} /><span>{item}</span></label>;
+                })}
+              </div>
+            </section>
+
+            <section className="panel project-panel">
+              <div className="section-title"><span>04</span><div><h2>今天的项目</h2><p>把知识变成一个可运行成果</p></div></div>
+              <h3>{lesson.project}</h3>
+              <p className="deliverable"><b>量化验收：</b>{lesson.deliverable}</p>
+              <textarea value={notes[lesson.day] ?? ""} onChange={e => setNotes({ ...notes, [lesson.day]: e.target.value })} placeholder="记录：代码保存在哪里？遇到了什么报错？你修改了哪个需求？" />
+            </section>
+
+            <section className="panel feynman-panel">
+              <div className="section-title"><span>05</span><div><h2>费曼讲解</h2><p>不用术语堆砌，像讲给朋友听</p></div></div>
+              <blockquote>{lesson.feynman}</blockquote>
+              <textarea value={feynman[lesson.day] ?? ""} onChange={e => setFeynman({ ...feynman, [lesson.day]: e.target.value })} placeholder="先写下你的口头讲解提纲：它解决什么问题？输入是什么？怎么处理？输出是什么？" />
+            </section>
+
+            <button className="finish-button" disabled={!allDone} onClick={finishLesson}>{completed.includes(lesson.day) ? "这一天已经完成 ✓" : allDone ? "完成今天，进入下一课" : "完成练习并写下费曼提纲后解锁"}</button>
+          </div>
+
+          <aside className="right-column">
+            <section className="side-panel schedule">
+              <h3>今天的节奏</h3>
+              {lesson.play ? <ul><li><time>10:55</time><span>5分钟口头回忆</span></li><li><time>11:00</time><span>出发游玩</span></li><li><time>晚上</time><span>晚归直接休息</span></li></ul> : lesson.light ? <ul><li><time>10:00</time><span>复习30分钟</span></li><li><time>10:30</time><span>修复旧脚本45分钟</span></li><li><time>15:30</time><span>轻量整合45分钟</span></li><li><time>16:15</time><span>费曼讲解15分钟</span></li></ul> : <ul><li><time>10:00</time><span>复习＋新知识</span></li><li><time>10:35</time><span>小练习</span></li><li><time>21:10</time><span>项目实践</span></li><li><time>22:10</time><span>费曼讲解</span></li></ul>}
+            </section>
+
+            <section className="side-panel review">
+              <h3>艾宾浩斯复习卡</h3>
+              <p>先遮住答案，主动回忆。</p>
+              {lesson.review.map((q, i) => <details key={q}><summary>{i + 1}. {q}</summary><span>请先口头回答，再回到本课概念或代码中核对。</span></details>)}
+            </section>
+
+            <section className="side-panel history">
+              <h3>最近完成</h3>
+              {nextReview.length ? nextReview.map(item => <button key={item.day} onClick={() => setActiveDay(item.day)}><span>Day {item.day}</span>{item.title}</button>) : <p>完成第一课后，这里会形成你的复习队列。</p>}
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
