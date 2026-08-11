@@ -227,12 +227,65 @@ const lessons: Lesson[] = [
 
 const storageKey = "py-auto-camp-v1";
 
+function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
+  const scenes = [
+    { kicker: `DAY ${lesson.day} · 今日微课`, title: lesson.title, body: lesson.goal },
+    ...lesson.concepts.map((concept, index) => ({ kicker: `核心概念 ${index + 1}`, title: concept.name, body: concept.plain })),
+    { kicker: "今天要做出来", title: lesson.project, body: lesson.deliverable },
+  ];
+  const [playing, setPlaying] = useState(false);
+  const [scene, setScene] = useState(0);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setScene(current => {
+        if (current >= scenes.length - 1) {
+          window.clearInterval(timer);
+          setPlaying(false);
+          onComplete();
+          return current;
+        }
+        return current + 1;
+      });
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [playing, scenes.length, onComplete]);
+
+  function toggle() {
+    if (scene === scenes.length - 1 && !playing) setScene(0);
+    setPlaying(value => !value);
+  }
+
+  const current = scenes[scene];
+  return (
+    <section className="video-stage" aria-label={`${lesson.title}动态微课`}>
+      <div className="video-top"><span>动态微课 · 约60秒</span><b>{watched ? "已看完 +20 XP" : `${scene + 1} / ${scenes.length}`}</b></div>
+      <div className="video-scene" key={`${lesson.day}-${scene}`}>
+        <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+        <div className="video-copy"><small>{current.kicker}</small><h2>{current.title}</h2><p>{current.body}</p></div>
+        {scene === scenes.length - 2 && <pre className="video-code"><code>{lesson.code.split("\n").slice(0, 4).join("\n")}</code></pre>}
+      </div>
+      <div className="video-controls">
+        <button onClick={() => setScene(Math.max(0, scene - 1))} aria-label="上一幕">‹</button>
+        <button className="play" onClick={toggle}>{playing ? "暂停" : scene === scenes.length - 1 ? "重新播放" : "播放微课"}</button>
+        <button onClick={() => { const next = Math.min(scenes.length - 1, scene + 1); setScene(next); if (next === scenes.length - 1) onComplete(); }} aria-label="下一幕">›</button>
+      </div>
+      <div className="video-progress"><i style={{ width: `${((scene + 1) / scenes.length) * 100}%` }} /></div>
+      <div className="caption">字幕：{current.body}</div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [activeDay, setActiveDay] = useState(1);
   const [completed, setCompleted] = useState<number[]>([]);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [feynman, setFeynman] = useState<Record<number, string>>({});
+  const [watched, setWatched] = useState<number[]>([]);
+  const [flipped, setFlipped] = useState<Record<string, boolean>>({});
+  const [answers, setAnswers] = useState<Record<number, string>>({});
   const [hydrated, setHydrated] = useState(false);
   const lesson = lessons[activeDay - 1];
 
@@ -245,6 +298,9 @@ export default function Home() {
         setChecks(data.checks ?? {});
         setNotes(data.notes ?? {});
         setFeynman(data.feynman ?? {});
+        setWatched(data.watched ?? []);
+        setFlipped(data.flipped ?? {});
+        setAnswers(data.answers ?? {});
         setActiveDay(data.activeDay ?? 1);
       } catch { /* keep a clean start */ }
     }
@@ -253,12 +309,15 @@ export default function Home() {
 
   useEffect(() => {
     if (!hydrated) return;
-    localStorage.setItem(storageKey, JSON.stringify({ activeDay, completed, checks, notes, feynman }));
-  }, [activeDay, completed, checks, notes, feynman, hydrated]);
+    localStorage.setItem(storageKey, JSON.stringify({ activeDay, completed, checks, notes, feynman, watched, flipped, answers }));
+  }, [activeDay, completed, checks, notes, feynman, watched, flipped, answers, hydrated]);
 
   const progress = Math.round((completed.length / lessons.length) * 100);
   const exerciseDone = lesson.exercises.filter((_, i) => checks[`${lesson.day}-${i}`]).length;
-  const allDone = exerciseDone === lesson.exercises.length && Boolean(feynman[lesson.day]?.trim());
+  const cardsDone = lesson.concepts.every((_, index) => flipped[`${lesson.day}-${index}`]);
+  const quizCorrect = answers[lesson.day] === lesson.project;
+  const allDone = watched.includes(lesson.day) && cardsDone && quizCorrect && exerciseDone === lesson.exercises.length && Boolean(feynman[lesson.day]?.trim());
+  const xp = completed.length * 100 + watched.length * 20 + Object.values(flipped).filter(Boolean).length * 5;
   const nextReview = useMemo(() => lessons.filter(l => completed.includes(l.day)).slice(-3).reverse(), [completed]);
 
   function finishLesson() {
@@ -289,7 +348,7 @@ export default function Home() {
       <section className="workspace">
         <header className="topbar">
           <div><span className="eyebrow">DAY {lesson.day} · {lesson.level}</span><h1>{lesson.title}</h1><p>{lesson.date} · 预计 {lesson.duration}</p></div>
-          <div className="day-score"><strong>{exerciseDone}/{lesson.exercises.length}</strong><span>练习完成</span></div>
+          <div className="score-cluster"><div className="xp-pill">⚡ {xp} XP</div><div className="day-score"><strong>{exerciseDone}/{lesson.exercises.length}</strong><span>练习完成</span></div></div>
         </header>
 
         <section className={`mission ${lesson.play ? "play" : lesson.light ? "light" : ""}`}>
@@ -299,10 +358,19 @@ export default function Home() {
 
         <div className="content-grid">
           <div className="main-column">
+            <section className="panel lesson-video-panel">
+              <div className="section-title"><span>▶</span><div><h2>先看一遍动态微课</h2><p>新内容先用画面、字幕和代码片段讲清楚</p></div></div>
+              <MicroVideo lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
+            </section>
+
             <section className="panel">
-              <div className="section-title"><span>01</span><div><h2>先听懂，再记术语</h2><p>每个概念都先用生活语言解释</p></div></div>
-              <div className="concept-grid">
-                {lesson.concepts.map(c => <article key={c.name}><strong>{c.name}</strong><p>{c.plain}</p></article>)}
+              <div className="section-title"><span>01</span><div><h2>翻卡记忆游戏</h2><p>先猜含义，再点击翻面；每张卡 +5 XP</p></div></div>
+              <div className="concept-grid flip-grid">
+                {lesson.concepts.map((c, index) => {
+                  const cardId = `${lesson.day}-${index}`;
+                  const open = Boolean(flipped[cardId]);
+                  return <button className={`flip-card ${open ? "open" : ""}`} key={c.name} onClick={() => setFlipped({ ...flipped, [cardId]: true })}><span className="card-front"><small>点击翻面</small><strong>{c.name}</strong><i>你能先说出它是什么吗？</i></span><span className="card-back"><small>生活化解释</small><strong>{c.name}</strong><i>{c.plain}</i></span></button>;
+                })}
               </div>
             </section>
 
@@ -313,8 +381,17 @@ export default function Home() {
               <div className="code-tip"><b>零基础提示</b>：不要整段背诵。每运行成功一次，就修改一个变量，观察输出怎么变化。</div>
             </section>
 
+            <section className="panel game-panel">
+              <div className="section-title"><span>03</span><div><h2>快速闯关</h2><p>看完微课后立即提取记忆</p></div></div>
+              <h3>今天最终需要完成哪个项目？</h3>
+              <div className="answer-grid">
+                {[lesson.review[0], lesson.project, lesson.feynman.slice(0, 30) + "…"].map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => setAnswers({ ...answers, [lesson.day]: option })}>{option}</button>)}
+              </div>
+              {answers[lesson.day] && <p className={`game-feedback ${quizCorrect ? "success" : "retry"}`}>{quizCorrect ? "回答正确！你已经抓住了今天的最终成果。+15 XP" : "再想一想：今天要交付的是一个可以运行的成果。"}</p>}
+            </section>
+
             <section className="panel">
-              <div className="section-title"><span>03</span><div><h2>小练习清单</h2><p>点击完成，进度会自动保存在当前设备</p></div></div>
+              <div className="section-title"><span>04</span><div><h2>动手任务清单</h2><p>点击完成，进度会自动保存在当前设备</p></div></div>
               <div className="check-list">
                 {lesson.exercises.map((item, i) => {
                   const id = `${lesson.day}-${i}`;
@@ -324,19 +401,19 @@ export default function Home() {
             </section>
 
             <section className="panel project-panel">
-              <div className="section-title"><span>04</span><div><h2>今天的项目</h2><p>把知识变成一个可运行成果</p></div></div>
+              <div className="section-title"><span>05</span><div><h2>Boss 项目</h2><p>把知识变成一个可运行成果</p></div></div>
               <h3>{lesson.project}</h3>
               <p className="deliverable"><b>量化验收：</b>{lesson.deliverable}</p>
               <textarea value={notes[lesson.day] ?? ""} onChange={e => setNotes({ ...notes, [lesson.day]: e.target.value })} placeholder="记录：代码保存在哪里？遇到了什么报错？你修改了哪个需求？" />
             </section>
 
             <section className="panel feynman-panel">
-              <div className="section-title"><span>05</span><div><h2>费曼讲解</h2><p>不用术语堆砌，像讲给朋友听</p></div></div>
+              <div className="section-title"><span>06</span><div><h2>费曼通关</h2><p>不用术语堆砌，像讲给朋友听</p></div></div>
               <blockquote>{lesson.feynman}</blockquote>
               <textarea value={feynman[lesson.day] ?? ""} onChange={e => setFeynman({ ...feynman, [lesson.day]: e.target.value })} placeholder="先写下你的口头讲解提纲：它解决什么问题？输入是什么？怎么处理？输出是什么？" />
             </section>
 
-            <button className="finish-button" disabled={!allDone} onClick={finishLesson}>{completed.includes(lesson.day) ? "这一天已经完成 ✓" : allDone ? "完成今天，进入下一课" : "完成练习并写下费曼提纲后解锁"}</button>
+            <button className="finish-button" disabled={!allDone} onClick={finishLesson}>{completed.includes(lesson.day) ? "这一天已经通关 ✓" : allDone ? "领取 100 XP，进入下一关" : "看完微课并完成全部游戏后解锁"}</button>
           </div>
 
           <aside className="right-column">
