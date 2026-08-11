@@ -281,12 +281,12 @@ const courseLinks: Record<number, CourseLink[]> = {
   ],
   6: [
     { title: "Pandas2 读取 Excel", source: "Java1234", duration: "3:37", why: "采用较新的 Pandas2 写法，先完成读入。", task: "读取 input.xlsx 并打印前 5 行。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 17), bvid: "BV1wNZ1YnEvp", page: 17 },
-    { title: "Pandas2 数据清洗与准备", source: "Java1234", duration: "15:00", why: "集中覆盖空值、重复和清洗步骤。", task: "统计空值并输出 cleaned.xlsx。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 32), bvid: "BV1wNZ1YnEvp", page: 32 },
-    { title: "定位并消除重复数据", source: "Python自动化办公社区", duration: "8:32", why: "高收藏实操案例，用于补充去重细节。", task: "对照业务主键做一次去重。", tier: "选看", score: 79, url: bili("BV1hk4y1C73S", 20), bvid: "BV1hk4y1C73S", page: 20 },
+    { title: "只学重复值：duplicated 与 drop_duplicates", source: "数据泥石流", duration: "3:59", why: "只讲当天清洗任务中的重复值，不一次塞入整章数据清洗。", task: "先打印重复行，再按业务主键去重。", tier: "必看", score: 84, url: "https://www.bilibili.com/video/BV1VY4y187u1/", bvid: "BV1VY4y187u1", page: 1 },
+    { title: "Pandas2 数据清洗完整小节", source: "Java1234", duration: "15:00", why: "仅当你完成短视频后仍不理解空值处理时再看。", task: "只定位 dropna 和 fillna 的演示部分。", tier: "选看", score: 76, url: bili("BV1wNZ1YnEvp", 32), bvid: "BV1wNZ1YnEvp", page: 32 },
     { title: "pandas read_excel 官方说明", source: "pandas 官方文档", duration: "按需查阅", why: "核对参数和当前版本行为。", task: "遇到 sheet_name 或 engine 报错时再查。", tier: "参考", url: "https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html" },
   ],
   7: [
-    { title: "Pandas2 数据合并与对比", source: "Java1234", duration: "20:37", why: "当天只学合并，不额外扩张知识面。", task: "合并 3 个小表并核对总行数。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 31), bvid: "BV1wNZ1YnEvp", page: 31 },
+    { title: "只学 concat：把表格上下拼接", source: "数据泥石流", duration: "3:15", why: "只演示 concat 这个当天必需动作，不讲 merge、join 和整章理论。", task: "用 pd.concat 合并 3 张同字段小表。", tier: "必看", score: 85, url: "https://www.bilibili.com/video/BV1tZ4y1C7z2/", bvid: "BV1tZ4y1C7z2", page: 1 },
     { title: "按行或列聚合练习", source: "孙兴华", duration: "8:26", why: "用真实 Excel 聚合案例帮助迁移。", task: "给每一行增加来源文件列。", tier: "选看", score: 84, url: bili("BV1L5411W7wD", 11), bvid: "BV1L5411W7wD", page: 11 },
   ],
   8: [
@@ -301,15 +301,15 @@ const courseLinks: Record<number, CourseLink[]> = {
     { title: "多接口业务流程脚本", source: "华测在线软件测试", duration: "5:33", why: "观察多个请求怎样按任务顺序连接。", task: "给任务加入唯一 ID 并保存状态。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 22), bvid: "BV1FkqhB1Ec4", page: 22 },
   ],
   10: [
-    { title: "Playwright 环境安装", source: "木森 AI 驱动测试实战", duration: "12:04", why: "完成浏览器自动化环境准备。", task: "在项目解释器安装 playwright 并安装 Chromium。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 1), bvid: "BV1m24HeNEYB", page: 1 },
+    { title: "只学 Playwright 安装", source: "山豆根行者", duration: "2:42", why: "只完成 PyCharm 环境安装，不在安装阶段讲框架。", task: "安装 playwright 并安装 Chromium。", tier: "必看", score: 77, url: "https://www.bilibili.com/video/BV1LE421F7Zd/", bvid: "BV1LE421F7Zd", page: 1 },
     { title: "page 对象基本操作", source: "木森 AI 驱动测试实战", duration: "7:02", why: "学习打开页面和读取页面信息。", task: "打开测试页并打印标题。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 3), bvid: "BV1m24HeNEYB", page: 3 },
     { title: "元素输入和点击", source: "木森 AI 驱动测试实战", duration: "9:17", why: "直接对应表单自动填写任务。", task: "填写一个输入框并点击提交。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 5), bvid: "BV1m24HeNEYB", page: 5 },
     { title: "Playwright Python 安装说明", source: "Playwright 官方文档", duration: "按需查阅", why: "安装步骤最容易随版本变化，必须以官方文档为准。", task: "视频命令失效时按官方 Python 步骤执行。", tier: "参考", url: "https://playwright.dev/python/docs/intro" },
   ],
   11: [
-    { title: "元素截图与执行脚本", source: "木森 AI 驱动测试实战", duration: "14:36", why: "用于保存失败现场。", task: "给失败任务保存 task_id.png。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 10), bvid: "BV1m24HeNEYB", page: 10 },
     { title: "Playwright 等待机制", source: "木森 AI 驱动测试实战", duration: "7:26", why: "这是提高网页脚本稳定性的关键。", task: "删除固定 sleep，改为等待元素。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 14), bvid: "BV1m24HeNEYB", page: 14 },
     { title: "Playwright 脚本录制", source: "木森 AI 驱动测试实战", duration: "5:03", why: "帮助零基础快速看懂页面操作如何变成代码。", task: "录制一次表单流程，再整理生成代码。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 22), bvid: "BV1m24HeNEYB", page: 22 },
+    { title: "截图与执行脚本", source: "木森 AI 驱动测试实战", duration: "14:36", why: "内容包含截图和 JavaScript，超出当天核心，因此只作选看。", task: "只跟写 page.screenshot 一行。", tier: "选看", score: 75, url: bili("BV1m24HeNEYB", 10), bvid: "BV1m24HeNEYB", page: 10 },
   ],
   13: [
     { title: "如何使用 pytest 进行单元测试", source: "隔壁的程序员老王", duration: "12:37", why: "原创短讲，并公开修正过示例细节，可信度较高。", task: "为一个函数写正常与异常两个测试。", tier: "必看", score: 89, url: "https://www.bilibili.com/video/BV1KZWKz3Ek5/", bvid: "BV1KZWKz3Ek5", page: 1 },
@@ -591,16 +591,15 @@ export default function Home() {
         </section>
 
         <StudyAudio lesson={lesson} />
+        <section className="panel video-link-panel primary-video-entry">
+          <div className="section-title"><span>▶</span><div><h2>第一步：今日超短视频</h2><p>进入当天课程后先看这里；每节只讲一个动作，按“必看 → 选看 → 官方参考”排列</p></div></div>
+          <CuratedLinks lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
+        </section>
         <DailySoftware lesson={lesson} />
         <SplitPractice lesson={lesson} />
 
         <div className="content-grid">
           <div className="main-column">
-            <section className="panel video-link-panel">
-              <div className="section-title"><span>▶</span><div><h2>今日审核视频</h2><p>按“必看 → 选看 → 官方参考”排列；播放器仅在点击时加载</p></div></div>
-              <CuratedLinks lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
-            </section>
-
             <section className="panel pycharm-panel">
               <div className="section-title"><span>⌘</span><div><h2>进入 PyCharm 真实实操</h2><p>网页负责学习引导，PyCharm 负责真正编写、运行和检查代码</p></div></div>
               {lesson.day === 1 ? <div className="pycharm-ready">
