@@ -22,19 +22,22 @@ type Lesson = {
 
 const lessons: Lesson[] = [
   {
-    day: 1, date: "8月12日 · 周三", title: "Python 基础与数据容器", level: "起点", duration: "145 分钟",
-    goal: "看懂最基础的 Python 代码，并用变量、列表和字典表示一批文件。",
+    day: 1, date: "8月12日 · 周三", title: "从一行代码开始：文字、变量与列表", level: "真正的起点", duration: "145 分钟",
+    goal: "看懂每一个符号的作用，并让 Python 保存两个文件名、显示整份清单、最后数出数量。",
     concepts: [
-      { name: "变量", plain: "给一份数据贴上名字。project_name 就像写在收纳盒外面的标签。" },
-      { name: "数据类型", plain: "文字用 str，整数用 int，小数用 float，是/否用 bool。" },
-      { name: "列表与字典", plain: "列表装一批同类数据；字典描述一条数据的多个属性。" },
+      { name: "print( )", plain: "让 Python 把括号里面的内容显示出来。括号表示：把这份内容交给 print。" },
+      { name: "引号 \" \"", plain: "告诉 Python：引号里面是一段原样保存的文字，不是命令。" },
+      { name: "等号 =", plain: "把右边的数据保存到左边的名字里。它在这里表示“保存”，不是数学题里的相等。" },
+      { name: "变量", plain: "给一份数据起名字。file_name 是盒子标签，\"sales.xlsx\" 是盒子里的内容。" },
+      { name: "方括号 [ ]", plain: "表示一个列表，也就是把多份同类数据按顺序装在一起。" },
+      { name: "逗号 ,", plain: "把列表里的第一项和第二项隔开。逗号不属于文件名本身。" },
     ],
-    code: `project = "Python自动化"\nfiles = [\n    {"name": "sales.xlsx", "type": "excel"},\n    {"name": "photo.jpg", "type": "image"}\n]\n\nprint(f"{project}：共 {len(files)} 个文件")`,
-    exercises: ["创建4种类型的变量并打印", "生成 task_001 格式的任务编号", "建立5个文件名的列表", "用字典描述一个Excel文件", "遍历列表输出‘准备处理’"],
-    project: "自动文件名生成器＋文件清单统计器",
-    deliverable: "≥50行代码；7条测试数据；新增 text 和 json 两类统计；解决1个报错。",
-    feynman: "为什么批量任务经常使用“列表里面放字典”？请举一个生活例子和一个自动化例子。",
-    review: ["变量和数据有什么区别？", "list 与 dict 分别适合保存什么？", "为什么数字和文字不能直接相加？"],
+    code: `# 第 1 步：显示一段文字\nprint("sales.xlsx")\n\n# 第 2 步：先保存，再显示\nfile_name = "sales.xlsx"\nprint(file_name)\n\n# 第 3 步：把两个文件名放进列表\nfiles = ["sales.xlsx", "photo.jpg"]\nprint("文件清单：", files)\n\n# 第 4 步：数一数列表里有几项\nprint("文件数量：", len(files))`,
+    exercises: ["运行 print(\"sales.xlsx\")，确认输出不带引号", "把 sales.xlsx 改成自己的文件名", "创建 file_name 变量并打印", "建立包含2个文件名的列表", "增加第3个文件名并确认数量变成3"],
+    project: "三项文件清单：显示完整清单，并输出总数量",
+    deliverable: "代码能显示3个自己填写的文件名；最后输出“文件数量：3”；能够指出引号、括号、等号、方括号和逗号的作用。",
+    feynman: "请不用“变量、列表”这些术语，向一个没学过代码的人解释：Python 是怎样记住三个文件名并把它们数出来的？",
+    review: ["print 后面的括号有什么用？", "为什么文件名需要引号？", "等号左右两边分别是什么？", "方括号和逗号分别做什么？"],
   },
   {
     day: 2, date: "8月13日 · 周四", title: "条件、循环与函数", level: "基础", duration: "145 分钟",
@@ -320,7 +323,7 @@ function SplitPractice({ lesson }: { lesson: Lesson }) {
   const steps = lesson.light
     ? [["10 分钟", "左屏", "复习视频或旧错题"], ["35 分钟", "右屏", "在 PyCharm 修改旧项目"], ["15 分钟", "双屏", "运行检查＋费曼复述"]]
     : [["15 分钟", "左屏", "观看 1 个小节并暂停"], ["25 分钟", "右屏", "在 PyCharm 跟写和修改"], ["10 分钟", "双屏", "对照任务运行检查"], ["10 分钟", "右屏", "记录报错与一句总结"]];
-  return <section className="split-practice"><div className="split-head"><div><span>今日分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "上午 10:00–11:00：看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={time}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>晚上优先完成 Boss 项目；除非白天没看懂，否则不重复刷长视频。</p></section>;
+  return <section className="split-practice"><div className="split-head"><div><span>今日分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "上午 10:00–11:00：看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={`${time}-${index}`}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>晚上优先完成 Boss 项目；除非白天没看懂，否则不重复刷长视频。</p></section>;
 }
 
 function CuratedLinks({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
@@ -456,6 +459,70 @@ function ClickBurst({ label, kind = "spark" }: { label?: string; kind?: "spark" 
   return <span className={`click-burst ${kind}`} aria-hidden="true">{Array.from({ length: pieces }, (_, index) => <i key={index} />)}{label && <em>{label}</em>}</span>;
 }
 
+const dayOneSteps = [
+  { title: "先让 Python 说一句话", code: `print("sales.xlsx")`, before: "现在只做一件事：让结果区显示一个文件名。", parts: [["print", "一个现成命令，意思是“显示出来”"], ["( )", "括号表示把里面的内容交给 print"], ['" "', "引号表示里面是普通文字"], ["sales.xlsx", "真正要显示的文字；中间的点也是文件名的一部分"]] },
+  { title: "给这段文字起一个名字", code: `file_name = "sales.xlsx"\nprint(file_name)`, before: "不想每次重写文件名，就先把它保存到 file_name 这个名字下面。", parts: [["file_name", "你自己起的名字，表示“文件名”"], ["=", "把右边的内容保存到左边；这里不是数学等式"], ['"sales.xlsx"', "被保存的真正文字"], ["print(file_name)", "根据名字取出内容，再显示出来"]] },
+  { title: "把两个文件名放在一起", code: `files = ["sales.xlsx", "photo.jpg"]\nprint("文件清单：", files)`, before: "一个变量只放一个文件名；现在需要一份清单，所以使用列表。", parts: [["files", "给整份清单起的名字"], ["[ ]", "方括号表示这是一份列表"], [",", "逗号把列表里的两项隔开"], ["两个引号", "每个文件名都是独立的文字"]] },
+  { title: "让 Python 帮你数数量", code: `print("文件数量：", len(files))`, before: "有了列表以后，len 会数方括号里面一共有几项。", parts: [["len", "length 的缩写，用来数项目数量"], ["len(files)", "把 files 交给 len，得到数字 2"], ["外层 print", "把提示文字和数字一起显示"], ["输出", "文件数量： 2"]] },
+];
+
+const dayOneTypes = [
+  { code: "str", chinese: "文字类型", example: `file_name = "sales.xlsx"`, use: "名称、编号、路径、说明等不拿来做数学运算的内容", caution: `手机号 "13800138000" 虽然由数字组成，也应当是文字，因为不会拿它加减。` },
+  { code: "int", chinese: "整数类型", example: "file_count = 3", use: "没有小数的数量，例如文件个数、重试次数、任务序号", caution: `3 可以参与加减；"3" 是文字，不能直接拿来计算。` },
+  { code: "float", chinese: "小数类型", example: "file_size = 2.5", use: "带小数的测量值，例如文件大小、用时、百分比", caution: "第一天只需要认得它；金额精确计算以后会使用更稳妥的方法。" },
+  { code: "bool", chinese: "是否类型", example: "is_done = False", use: "只有两种答案的状态，例如完成/未完成、成功/失败、存在/不存在", caution: "只有 True 和 False 两个值，首字母必须大写，也不加引号。" },
+];
+
+const dayOneTranslations = [
+  { code: `# 第 1 步：显示一段文字`, chinese: "井号 # 后面是给人看的备注，Python 不会执行这句话。" },
+  { code: `print("sales.xlsx")`, chinese: "调用“显示”命令，把引号里的文件名显示在结果区。" },
+  { code: `file_name = "sales.xlsx"`, chinese: "把文字 sales.xlsx 保存到名为 file_name 的变量中。" },
+  { code: `print(file_name)`, chinese: "取出 file_name 保存的内容，并显示出来。" },
+  { code: `files = ["sales.xlsx", "photo.jpg"]`, chinese: "创建一份包含两个文件名的列表，并把整份列表命名为 files。" },
+  { code: `print("文件清单：", files)`, chinese: "先显示提示文字，再显示 files 里的完整清单。" },
+  { code: `print("文件数量：", len(files))`, chinese: "先用 len 数出列表项数，再把提示文字和数字一起显示。" },
+];
+
+function DayOneFoundation() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const current = dayOneSteps[step];
+  const checks = [
+    { question: `运行 print("apple.txt") 后，结果区会显示什么？`, options: ['"apple.txt"', "apple.txt", "print"], correct: "apple.txt", explain: "引号用来标记文字，但显示结果时不会带出来。" },
+    { question: `file_name = "a.txt" 中，等号表示什么？`, options: ["判断左右相等", "把右边保存到左边", "显示结果"], correct: "把右边保存到左边", explain: "Python 的赋值语句先看右边的数据，再把它存到左边的名字下。" },
+    { question: `哪一组符号表示“这是一份列表”？`, options: ["( )", "[ ]", '" "'], correct: "[ ]", explain: "方括号包住列表；圆括号常用于把数据交给一个命令。" },
+  ];
+
+  return <section className="panel day-one-foundation">
+    <div className="section-title"><span>00</span><div><h2>先别复制：看懂这 4 个小台阶</h2><p>每一步只增加一个新东西，并说明它和下一步的关系</p></div></div>
+    <div className="day-one-why"><b>今天到底在做什么？</b><span>显示一个文件名 → 保存它 → 把多个文件名放成清单 → 数出清单数量。最终成果只是这四步的组合，不是突然出现的新项目。</span></div>
+    <div className="variable-school">
+      <div className="beginner-heading"><small>先认识数据与变量</small><h3>变量不是神秘的“容器”，它是指向一份数据的名字</h3><p>电脑里有一份文字 <code>{`"sales.xlsx"`}</code>。为了以后还能找到它，我们给它起名叫 <code>file_name</code>。可以暂时想成“盒子标签”，但真正重要的是：左边是名字，右边是数据。</p></div>
+      <div className="variable-equation"><div><code>file_name</code><b>变量名</b><span>你给数据起的英文名字</span></div><i>=</i><div><code>{`"sales.xlsx"`}</code><b>数据值</b><span>真正需要保存的文件名</span></div></div>
+      <div className="word-translation"><code>file</code><span>文件</span><b>+</b><code>name</code><span>名称</span><b>→</b><code>file_name</code><span>文件名称</span><em>下划线 _ 用来把两个英文单词连接成一个变量名</em></div>
+      <div className="variable-compare"><article><b>变量名可以换</b><code>{`my_file = "sales.xlsx"`}</code><span>名字换成 my_file，保存的内容仍然相同。</span></article><article><b>数据值也可以换</b><code>{`file_name = "photo.jpg"`}</code><span>变量仍叫 file_name，但现在保存的是另一份文字。</span></article><article><b>不要加引号的情况</b><code>print(file_name)</code><span>这里要取变量里的内容；如果写成 {`"file_name"`}，只会显示这几个英文字母。</span></article></div>
+    </div>
+    <div className="type-school">
+      <div className="beginner-heading"><small>什么时候用哪一种数据类型？</small><h3>先问“这份数据以后要拿来做什么”</h3><p>类型不是按长相决定，而是按用途决定。会不会计算、是不是只有两种状态，是最重要的判断线索。</p></div>
+      <div className="type-grid">{dayOneTypes.map(type => <article key={type.code}><div><code>{type.code}</code><b>{type.chinese}</b></div><pre>{type.example}</pre><p><strong>什么时候用：</strong>{type.use}</p><p><strong>容易误解：</strong>{type.caution}</p></article>)}</div>
+      <div className="type-decision"><b>小白判断顺序</b><span>只有“是/否”两种答案？→ bool</span><span>需要做数学计算？→ 有小数用 float，没有小数用 int</span><span>其余名称、编号、路径和说明 → str</span></div>
+    </div>
+    <div className="container-school">
+      <div className="beginner-heading"><small>列表和字典为什么不是一回事？</small><h3>列表管“一批东西”，字典管“一个东西的多项说明”</h3></div>
+      <div className="container-compare"><article><mark>今天必须掌握</mark><h4>列表 list</h4><code>{`["sales.xlsx", "photo.jpg"]`}</code><p>这里有两个角色相同的东西：它们都是文件名。方括号把它们按顺序放成一份清单。</p><div><span>[ ] → 一份列表</span><span>, → 分开两项</span><span>每个引号 → 一项文字</span></div></article><article className="optional"><mark>今天只看懂，不要求使用</mark><h4>字典 dict</h4><code>{`{"name": "sales.xlsx", "type": "excel"}`}</code><p>这里描述的是同一个文件：它有名称，也有类型。花括号里是一组“说明名称 → 说明内容”。</p><div><span>{`{ } → 一份字典`}</span><span>: → 左边对应右边</span><span>, → 分开两项说明</span></div></article></div>
+      <p className="container-rule">如果你只是保存多个文件名，用列表；如果以后要记录一个文件的名称、类型和处理状态，再使用字典。第一天不把两者嵌套在一起。</p>
+    </div>
+    <div className="foundation-track">{dayOneSteps.map((item, index) => <button key={item.title} className={step === index ? "active" : ""} onClick={() => setStep(index)}><i>{index + 1}</i><span>{item.title}</span></button>)}</div>
+    <div className="foundation-detail">
+      <div><small>第 {step + 1} 步</small><h3>{current.title}</h3><p>{current.before}</p><pre><code>{current.code}</code></pre></div>
+      <dl>{current.parts.map(([symbol, meaning]) => <div key={symbol}><dt>{symbol}</dt><dd>{meaning}</dd></div>)}</dl>
+    </div>
+    <div className="foundation-nav"><button disabled={step === 0} onClick={() => setStep(value => value - 1)}>← 上一步</button><span>{step + 1} / 4</span><button disabled={step === dayOneSteps.length - 1} onClick={() => setStep(value => value + 1)}>下一步 →</button></div>
+    <div className="line-translations"><div className="beginner-heading"><small>整段代码逐行翻译</small><h3>每一行英文下面都有对应中文</h3></div>{dayOneTranslations.map(item => <div key={item.code}><code>{item.code}</code><span>{item.chinese}</span></div>)}</div>
+    <div className="micro-checks"><div><small>立即巩固</small><h3>先猜，再点击答案</h3></div>{checks.map((check, index) => <article key={check.question}><b>{index + 1}. {check.question}</b><div>{check.options.map(option => <button key={option} className={answers[index] === option ? option === check.correct ? "correct" : "wrong" : ""} onClick={() => setAnswers(value => ({ ...value, [index]: option }))}>{option}</button>)}</div>{answers[index] && <p className={answers[index] === check.correct ? "correct" : "wrong"}>{answers[index] === check.correct ? "✓ 答对了。" : "再看一次："}{check.explain}</p>}</article>)}</div>
+  </section>;
+}
+
 const phases = [
   { number: "01", days: "Day 1—5", title: "读懂 Python", description: "从变量、容器和函数开始，建立输入—处理—输出的程序思维。", color: "orange" },
   { number: "02", days: "Day 6—7", title: "处理本地数据", description: "掌握 Excel 清洗、合并与结果报告，做出第一类办公自动化工具。", color: "green" },
@@ -542,6 +609,9 @@ export default function Home() {
   const allDone = watched.includes(lesson.day) && cardsDone && quizCorrect && exerciseDone === lesson.exercises.length && Boolean(feynman[lesson.day]?.trim());
   const xp = completed.length * 100 + watched.length * 20 + Object.values(flipped).filter(Boolean).length * 5;
   const nextReview = useMemo(() => lessons.filter(l => completed.includes(l.day)).slice(-3).reverse(), [completed]);
+  const quizOptions = lesson.day === 1
+    ? ["背下所有 Python 符号", lesson.project, "制作复杂的文件分类系统"]
+    : [lesson.review[0], lesson.project, lesson.feynman.slice(0, 30) + "…"];
 
   function finishLesson() {
     if (!allDone) return;
@@ -604,6 +674,7 @@ export default function Home() {
           <div className="section-title"><span>▶</span><div><h2>第一步：今日超短视频</h2><p>进入当天课程后先看这里；每节只讲一个动作，按“必看 → 选看 → 官方参考”排列</p></div></div>
           <CuratedLinks lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
         </section>
+        {lesson.day === 1 && <DayOneFoundation />}
         <DailySoftware lesson={lesson} />
         <SplitPractice lesson={lesson} />
 
@@ -637,9 +708,9 @@ export default function Home() {
 
             <section className="panel game-panel">
               <div className="section-title"><span>03</span><div><h2>快速闯关</h2><p>看完微课后立即提取记忆</p></div></div>
-              <h3>今天最终需要完成哪个项目？</h3>
+              <h3>{lesson.day === 1 ? "前面四个小台阶组合起来，今天真正要完成什么？" : "今天最终需要完成哪个项目？"}</h3>
               <div className="answer-grid">
-                {[lesson.review[0], lesson.project, lesson.feynman.slice(0, 30) + "…"].map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => { setAnswers({ ...answers, [lesson.day]: option }); if (option === lesson.project) triggerBurst(`quiz-${lesson.day}`); }}>{option}{burst === `quiz-${lesson.day}` && option === lesson.project && <ClickBurst label="答对了！" kind="confetti" />}</button>)}
+                {quizOptions.map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => { setAnswers({ ...answers, [lesson.day]: option }); if (option === lesson.project) triggerBurst(`quiz-${lesson.day}`); }}>{option}{burst === `quiz-${lesson.day}` && option === lesson.project && <ClickBurst label="答对了！" kind="confetti" />}</button>)}
               </div>
               {answers[lesson.day] && <p className={`game-feedback ${quizCorrect ? "success" : "retry"}`}>{quizCorrect ? "回答正确！你已经抓住了今天的最终成果。+15 XP" : "再想一想：今天要交付的是一个可以运行的成果。"}</p>}
             </section>
