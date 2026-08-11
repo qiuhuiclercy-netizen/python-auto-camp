@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Lesson = {
   day: number;
@@ -247,6 +247,93 @@ const curatedVideos: Record<number, CuratedVideo[]> = {
   ],
 };
 
+function StudyAudio({ lesson }: { lesson: Lesson }) {
+  const [reading, setReading] = useState(false);
+  const [rate, setRate] = useState(0.9);
+  const [music, setMusic] = useState(false);
+  const audioRef = useRef<{ context: AudioContext; nodes: OscillatorNode[] } | null>(null);
+
+  useEffect(() => () => {
+    window.speechSynthesis?.cancel();
+    audioRef.current?.context.close();
+  }, []);
+
+  useEffect(() => {
+    window.speechSynthesis?.cancel();
+    setReading(false);
+  }, [lesson.day]);
+
+  function toggleReading() {
+    if (reading) {
+      window.speechSynthesis.cancel();
+      setReading(false);
+      return;
+    }
+    const text = [
+      `第 ${lesson.day} 天，${lesson.title}。`,
+      `今天的目标是：${lesson.goal}`,
+      ...lesson.concepts.map(item => `${item.name}。${item.plain}`),
+      `今天的项目是：${lesson.project}。`,
+      `完成标准：${lesson.deliverable}`,
+    ].join("。\n");
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "zh-CN";
+    utterance.rate = rate;
+    const voices = window.speechSynthesis.getVoices();
+    utterance.voice = voices.find(voice => voice.lang.toLowerCase().startsWith("zh-cn")) ?? null;
+    utterance.onend = () => setReading(false);
+    utterance.onerror = () => setReading(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+    setReading(true);
+  }
+
+  async function toggleMusic() {
+    if (audioRef.current) {
+      await audioRef.current.context.close();
+      audioRef.current = null;
+      setMusic(false);
+      return;
+    }
+    const context = new AudioContext();
+    const master = context.createGain();
+    master.gain.value = 0.035;
+    const filter = context.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 520;
+    const lfo = context.createOscillator();
+    const lfoGain = context.createGain();
+    lfo.frequency.value = 0.08;
+    lfoGain.gain.value = 0.012;
+    lfo.connect(lfoGain).connect(master.gain);
+    const nodes = [130.81, 164.81, 196].map((frequency, index) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = index === 0 ? "sine" : "triangle";
+      oscillator.frequency.value = frequency;
+      gain.gain.value = index === 0 ? 0.5 : 0.22;
+      oscillator.connect(gain).connect(filter);
+      oscillator.start();
+      return oscillator;
+    });
+    filter.connect(master).connect(context.destination);
+    lfo.start();
+    audioRef.current = { context, nodes: [...nodes, lfo] };
+    setMusic(true);
+  }
+
+  return (
+    <section className="study-audio" aria-label="学习音频辅助">
+      <div><span>🎧 学习音频</span><small>朗读课程内容，或开启无歌词的低音量专注氛围</small></div>
+      <div className="audio-actions">
+        <label>语速<select value={rate} onChange={event => setRate(Number(event.target.value))} disabled={reading}><option value="0.8">慢速</option><option value="0.9">舒适</option><option value="1.05">稍快</option></select></label>
+        <button className={reading ? "active" : ""} onClick={toggleReading}>{reading ? "■ 停止朗读" : "▶ 朗读本课"}</button>
+        <button className={music ? "active" : ""} onClick={toggleMusic}>{music ? "♫ 关闭音乐" : "♫ 专注音乐"}</button>
+      </div>
+    </section>
+  );
+}
+
 function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
   const videos = curatedVideos[lesson.day] ?? [];
   const [activeVideo, setActiveVideo] = useState(0);
@@ -418,6 +505,8 @@ export default function Home() {
           <div><span>今天只需要做到</span><h2>{lesson.goal}</h2></div>
           <div className="mission-tag">{lesson.play ? "轻松回忆" : lesson.light ? "低负担学习" : "输入 → 练习 → 项目"}</div>
         </section>
+
+        <StudyAudio lesson={lesson} />
 
         <div className="content-grid">
           <div className="main-column">
