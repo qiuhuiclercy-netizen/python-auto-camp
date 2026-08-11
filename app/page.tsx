@@ -247,6 +247,91 @@ const curatedVideos: Record<number, CuratedVideo[]> = {
   ],
 };
 
+type CourseLink = { title: string; source: string; duration: string; why: string; url: string };
+
+const courseLinks: Record<number, CourseLink[]> = {
+  1: curatedVideos[1].map(video => ({ title: video.title, source: video.author, duration: video.duration, why: video.reason, url: `https://www.bilibili.com/video/${video.bvid}/?p=${video.page}` })),
+  2: [
+    { title: "if 的作用和语法", source: "黑马程序员", duration: "5:59", why: "先掌握程序怎样做判断。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=46" },
+    { title: "for 循环语法和体验", source: "黑马程序员", duration: "8:21", why: "对应批量处理文件的核心动作。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=84" },
+    { title: "了解函数", source: "黑马程序员", duration: "7:31", why: "建立输入—处理—输出的函数思维。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=168" },
+  ],
+  3: [
+    { title: "了解文件操作", source: "黑马程序员", duration: "5:38", why: "理解脚本怎样接触真实文件。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=244" },
+    { title: "文件夹与路径操作", source: "黑马程序员", duration: "6:55", why: "对应文件整理器的路径处理。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=261" },
+    { title: "了解异常", source: "黑马程序员", duration: "7:25", why: "让失败变成可读提示，而不是程序突然停止。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=316" },
+  ],
+  4: [
+    { title: "读取 CSV、TSV、TXT 数据", source: "Python自动化办公社区", duration: "5:04", why: "适合当天的 CSV 报告任务。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=22" },
+    { title: "文件读取步骤", source: "黑马程序员", duration: "9:53", why: "复习读取配置文件的通用步骤。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=245" },
+  ],
+  6: [
+    { title: "read_excel：读取 Excel", source: "AniPython", duration: "8:46", why: "只先掌握表格进入 pandas 的过程。", url: "https://www.bilibili.com/video/BV1Ni4y1t7tf/?p=8" },
+    { title: "定位并消除重复数据", source: "Python自动化办公社区", duration: "8:32", why: "对应清洗任务中的重复行处理。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=20" },
+  ],
+  7: [
+    { title: "数据筛选与过滤", source: "Python自动化办公社区", duration: "8:53", why: "合并之前先学会检查每张表。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=8" },
+    { title: "Pandas 玩转 Excel 完整目录", source: "Python自动化办公社区", duration: "按需观看", why: "作为 Excel 自动化阶段的可信补充目录，不要求连续追完。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/" },
+  ],
+  8: [
+    { title: "响应状态码", source: "Python 案例讲解", duration: "7:20", why: "先看懂 API 是否请求成功。", url: "https://www.bilibili.com/video/BV1H8411x7uK/" },
+    { title: "Requests 官方快速上手", source: "Requests 官方文档", duration: "配合实操", why: "视频讲概念，官方示例用于核对当前写法。", url: "https://requests.readthedocs.io/en/latest/user/quickstart/" },
+  ],
+  9: [
+    { title: "Requests 与接口自动化基础", source: "码尚学院官方", duration: "21:43", why: "重点看请求封装和失败处理，不追完整套框架。", url: "https://www.bilibili.com/video/BV1ij411U7Er/" },
+  ],
+  10: [
+    { title: "Playwright 环境安装", source: "自动化测试木森", duration: "12:04", why: "完成浏览器自动化环境准备。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=1" },
+    { title: "页面对象基本操作", source: "自动化测试木森", duration: "7:02", why: "学习打开网页、定位和操作元素。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=3" },
+    { title: "元素定位方法", source: "自动化测试木森", duration: "9:52", why: "对应表单输入和按钮点击。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=4" },
+  ],
+  11: [
+    { title: "元素截图与执行脚本", source: "自动化测试木森", duration: "14:36", why: "用于保存失败现场。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=10" },
+    { title: "Playwright 等待机制", source: "自动化测试木森", duration: "7:26", why: "这是提高网页脚本稳定性的关键。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=14" },
+    { title: "Playwright 脚本录制", source: "自动化测试木森", duration: "5:03", why: "帮助零基础快速看懂页面操作如何变成代码。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=22" },
+  ],
+  13: [
+    { title: "CS50P：Libraries", source: "Harvard CS50P", duration: "英文·可看字幕", why: "理解第三方库、命令行参数和包。", url: "https://cs50.harvard.edu/python/2022/weeks/4/" },
+    { title: "CS50P：Unit Tests", source: "Harvard CS50P", duration: "英文·可看字幕", why: "课程带真实问题集，适合建立测试意识。", url: "https://cs50.harvard.edu/python/2022/weeks/5/" },
+  ],
+};
+
+function SplitPractice({ lesson }: { lesson: Lesson }) {
+  if (lesson.play) return <section className="split-practice rest"><div><span>今天不分屏</span><h3>只做 5 分钟主动回忆</h3></div><p>游玩日不打开 PyCharm，不补课，保持学习节奏即可。</p></section>;
+  const steps = lesson.light
+    ? [["10 分钟", "左屏", "复习视频或旧错题"], ["35 分钟", "右屏", "在 PyCharm 修改旧项目"], ["15 分钟", "双屏", "运行检查＋费曼复述"]]
+    : [["15 分钟", "左屏", "观看 1 个小节并暂停"], ["25 分钟", "右屏", "在 PyCharm 跟写和修改"], ["10 分钟", "双屏", "对照任务运行检查"], ["10 分钟", "右屏", "记录报错与一句总结"]];
+  return <section className="split-practice"><div className="split-head"><div><span>今日分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "上午 10:00–11:00：看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={time}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>晚上优先完成 Boss 项目；除非白天没看懂，否则不重复刷长视频。</p></section>;
+}
+
+function CuratedLinks({ lesson }: { lesson: Lesson }) {
+  const links = courseLinks[lesson.day] ?? [];
+  if (!links.length) return <div className="link-empty">今天没有新视频：以复习、项目或主动回忆为主。</div>;
+  return <div className="course-links">{links.map((link, index) => <a href={link.url} target="_blank" rel="noreferrer" key={link.url}><i>{index + 1}</i><span><b>{link.title}</b><small>{link.source} · {link.duration}</small><em>{link.why}</em></span><strong>打开视频 ↗</strong></a>)}</div>;
+}
+
+const dailySoftware: Record<number, { name: string; use: string; stage: "早上" | "晚上" | "验收" }[]> = {
+  1: [{ name: "课程网页", use: "看变量、类型、列表和字典小节", stage: "早上" }, { name: "PyCharm", use: "修改 Day 1 文件清单统计器", stage: "晚上" }, { name: "终端", use: "运行 main.py 和 4 项检查", stage: "验收" }],
+  2: [{ name: "课程网页", use: "看判断、循环与函数", stage: "早上" }, { name: "PyCharm", use: "拆分并调试 5 个函数", stage: "晚上" }, { name: "终端", use: "运行测试数据", stage: "验收" }],
+  3: [{ name: "课程网页", use: "看文件、路径与异常", stage: "早上" }, { name: "Finder", use: "准备安全的测试文件夹", stage: "晚上" }, { name: "PyCharm＋终端", use: "编写、dry run、核对结果", stage: "验收" }],
+  4: [{ name: "课程网页", use: "复习 CSV、配置与文件读取", stage: "早上" }, { name: "PyCharm", use: "加入配置和日志", stage: "晚上" }, { name: "Numbers/Excel", use: "打开 report.csv 核对结果", stage: "验收" }],
+  5: [{ name: "课程网页", use: "完成 5 分钟主动回忆", stage: "早上" }],
+  6: [{ name: "课程网页", use: "看 pandas 读取与去重", stage: "早上" }, { name: "PyCharm", use: "编写 Excel 清洗器", stage: "晚上" }, { name: "Excel", use: "对照原表与输出表", stage: "验收" }],
+  7: [{ name: "课程网页", use: "看筛选与 Excel 目录", stage: "早上" }, { name: "Finder＋PyCharm", use: "准备多文件并批量合并", stage: "晚上" }, { name: "Excel", use: "核对行数、字段和来源", stage: "验收" }],
+  8: [{ name: "课程网页", use: "看状态码与 requests", stage: "早上" }, { name: "PyCharm", use: "编写 API 下载器", stage: "晚上" }, { name: "终端", use: "运行并检查 JSON/CSV", stage: "验收" }],
+  9: [{ name: "课程网页", use: "看请求封装与错误处理", stage: "早上" }, { name: "PyCharm", use: "实现重试和断点续跑", stage: "晚上" }, { name: "终端", use: "连续运行两次验证跳过逻辑", stage: "验收" }],
+  10: [{ name: "课程网页", use: "看 Playwright 环境与定位", stage: "早上" }, { name: "PyCharm＋浏览器", use: "编写并观察表单自动化", stage: "晚上" }, { name: "终端", use: "运行 10 条测试数据", stage: "验收" }],
+  11: [{ name: "课程网页", use: "看等待、截图与录制", stage: "早上" }, { name: "PyCharm＋浏览器", use: "制造并修复 3 类故障", stage: "晚上" }, { name: "Finder", use: "检查失败截图与日志", stage: "验收" }],
+  12: [{ name: "课程网页", use: "完成 API 流程回忆", stage: "早上" }],
+  13: [{ name: "课程网页", use: "看库、命令行与测试", stage: "早上" }, { name: "PyCharm", use: "拆分项目模块并写测试", stage: "晚上" }, { name: "终端", use: "运行 pytest 和命令行参数", stage: "验收" }],
+  14: [{ name: "课程网页", use: "确认毕业项目验收标准", stage: "早上" }, { name: "PyCharm", use: "完成自动化流水线", stage: "晚上" }, { name: "终端＋输出文件", use: "跑满测试并核对 100 条任务", stage: "验收" }],
+};
+
+function DailySoftware({ lesson }: { lesson: Lesson }) {
+  const tools = dailySoftware[lesson.day] ?? [];
+  return <section className="daily-software"><div className="software-heading"><span>今日软件路线</span><h3>只打开今天真正需要的软件</h3></div><div className="software-flow">{tools.map((tool, index) => <div key={`${tool.stage}-${tool.name}`}><i>{index + 1}</i><small>{tool.stage}</small><b>{tool.name}</b><span>{tool.use}</span></div>)}</div></section>;
+}
+
 function StudyAudio({ lesson }: { lesson: Lesson }) {
   const [reading, setReading] = useState(false);
   const [rate, setRate] = useState(0.9);
@@ -519,9 +604,16 @@ export default function Home() {
         </section>
 
         <StudyAudio lesson={lesson} />
+        <DailySoftware lesson={lesson} />
+        <SplitPractice lesson={lesson} />
 
         <div className="content-grid">
           <div className="main-column">
+            <section className="panel video-link-panel">
+              <div className="section-title"><span>↗</span><div><h2>今天的视频链接</h2><p>已经按课程目标筛选；点击后直接进入对应原站小节</p></div></div>
+              <CuratedLinks lesson={lesson} />
+            </section>
+
             <section className="panel lesson-video-panel">
               <div className="section-title"><span>▶</span><div><h2>先看精选小节视频</h2><p>按当天主题调用优质公开课程，看一节、练一节</p></div></div>
               <MicroVideo lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
