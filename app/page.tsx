@@ -247,52 +247,74 @@ const curatedVideos: Record<number, CuratedVideo[]> = {
   ],
 };
 
-type CourseLink = { title: string; source: string; duration: string; why: string; url: string };
+type CourseLink = {
+  title: string;
+  source: string;
+  duration: string;
+  why: string;
+  task: string;
+  tier: "必看" | "选看" | "参考";
+  score?: number;
+  url: string;
+  bvid?: string;
+  page?: number;
+};
+
+const bili = (bvid: string, page: number) => `https://www.bilibili.com/video/${bvid}/?p=${page}`;
 
 const courseLinks: Record<number, CourseLink[]> = {
-  1: curatedVideos[1].map(video => ({ title: video.title, source: video.author, duration: video.duration, why: video.reason, url: `https://www.bilibili.com/video/${video.bvid}/?p=${video.page}` })),
+  1: curatedVideos[1].map((video, index) => ({ title: video.title, source: video.author, duration: video.duration, why: video.reason, task: video.task, tier: index === 2 ? "选看" as const : "必看" as const, score: 88, url: bili(video.bvid, video.page), bvid: video.bvid, page: video.page })),
   2: [
-    { title: "if 的作用和语法", source: "黑马程序员", duration: "5:59", why: "先掌握程序怎样做判断。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=46" },
-    { title: "for 循环语法和体验", source: "黑马程序员", duration: "8:21", why: "对应批量处理文件的核心动作。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=84" },
-    { title: "了解函数", source: "黑马程序员", duration: "7:31", why: "建立输入—处理—输出的函数思维。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=168" },
+    { title: "if 的作用和语法", source: "黑马程序员", duration: "5:59", why: "先掌握程序怎样做判断。", task: "写一个判断 Excel 后缀的 if。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 46), bvid: "BV1o4411M71o", page: 46 },
+    { title: "for 循环语法和体验", source: "黑马程序员", duration: "8:21", why: "对应批量处理文件的核心动作。", task: "循环打印 5 个文件名。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 84), bvid: "BV1o4411M71o", page: 84 },
+    { title: "了解函数", source: "黑马程序员", duration: "7:31", why: "建立输入—处理—输出的函数思维。", task: "写一个接收文件名并返回类型的函数。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 168), bvid: "BV1o4411M71o", page: 168 },
   ],
   3: [
-    { title: "了解文件操作", source: "黑马程序员", duration: "5:38", why: "理解脚本怎样接触真实文件。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=244" },
-    { title: "文件夹与路径操作", source: "黑马程序员", duration: "6:55", why: "对应文件整理器的路径处理。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=261" },
-    { title: "了解异常", source: "黑马程序员", duration: "7:25", why: "让失败变成可读提示，而不是程序突然停止。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=316" },
+    { title: "了解文件操作", source: "黑马程序员", duration: "5:38", why: "理解脚本怎样接触真实文件。", task: "在测试目录创建并读取一个文本文件。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 244), bvid: "BV1o4411M71o", page: 244 },
+    { title: "显示文件夹中的所有元素", source: "孙兴华", duration: "7:31", why: "用真实目录演示批量自动化的第一步。", task: "只列出测试文件夹，不移动或删除。", tier: "必看", score: 84, url: bili("BV1mK411p7Uv", 4), bvid: "BV1mK411p7Uv", page: 4 },
+    { title: "了解异常", source: "黑马程序员", duration: "7:25", why: "让失败变成可读提示，而不是程序突然停止。", task: "故意输入错误路径并捕获异常。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 316), bvid: "BV1o4411M71o", page: 316 },
   ],
   4: [
-    { title: "读取 CSV、TSV、TXT 数据", source: "Python自动化办公社区", duration: "5:04", why: "适合当天的 CSV 报告任务。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=22" },
-    { title: "文件读取步骤", source: "黑马程序员", duration: "9:53", why: "复习读取配置文件的通用步骤。", url: "https://www.bilibili.com/video/BV1o4411M71o/?p=245" },
+    { title: "文件读取步骤", source: "黑马程序员", duration: "9:53", why: "复习读取配置文件的通用步骤。", task: "读取 config.json 并打印一条规则。", tier: "必看", score: 88, url: bili("BV1o4411M71o", 245), bvid: "BV1o4411M71o", page: 245 },
+    { title: "logging 模块怎么用", source: "隔壁的程序员老王", duration: "9:42", why: "短视频完整覆盖日志级别、格式和输出位置。", task: "把一次成功和一次失败写入 automation.log。", tier: "必看", score: 86, url: "https://www.bilibili.com/video/BV1rJv8eNE1x/", bvid: "BV1rJv8eNE1x", page: 1 },
+    { title: "Python logging 官方指南", source: "Python 官方文档", duration: "按需查阅", why: "核对当前标准库写法和字段含义。", task: "只查 basicConfig 示例，不需要通读。", tier: "参考", url: "https://docs.python.org/zh-cn/3/howto/logging.html" },
   ],
   6: [
-    { title: "read_excel：读取 Excel", source: "AniPython", duration: "8:46", why: "只先掌握表格进入 pandas 的过程。", url: "https://www.bilibili.com/video/BV1Ni4y1t7tf/?p=8" },
-    { title: "定位并消除重复数据", source: "Python自动化办公社区", duration: "8:32", why: "对应清洗任务中的重复行处理。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=20" },
+    { title: "Pandas2 读取 Excel", source: "Java1234", duration: "3:37", why: "采用较新的 Pandas2 写法，先完成读入。", task: "读取 input.xlsx 并打印前 5 行。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 17), bvid: "BV1wNZ1YnEvp", page: 17 },
+    { title: "Pandas2 数据清洗与准备", source: "Java1234", duration: "15:00", why: "集中覆盖空值、重复和清洗步骤。", task: "统计空值并输出 cleaned.xlsx。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 32), bvid: "BV1wNZ1YnEvp", page: 32 },
+    { title: "定位并消除重复数据", source: "Python自动化办公社区", duration: "8:32", why: "高收藏实操案例，用于补充去重细节。", task: "对照业务主键做一次去重。", tier: "选看", score: 79, url: bili("BV1hk4y1C73S", 20), bvid: "BV1hk4y1C73S", page: 20 },
+    { title: "pandas read_excel 官方说明", source: "pandas 官方文档", duration: "按需查阅", why: "核对参数和当前版本行为。", task: "遇到 sheet_name 或 engine 报错时再查。", tier: "参考", url: "https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html" },
   ],
   7: [
-    { title: "数据筛选与过滤", source: "Python自动化办公社区", duration: "8:53", why: "合并之前先学会检查每张表。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/?p=8" },
-    { title: "Pandas 玩转 Excel 完整目录", source: "Python自动化办公社区", duration: "按需观看", why: "作为 Excel 自动化阶段的可信补充目录，不要求连续追完。", url: "https://www.bilibili.com/video/BV1hk4y1C73S/" },
+    { title: "Pandas2 数据合并与对比", source: "Java1234", duration: "20:37", why: "当天只学合并，不额外扩张知识面。", task: "合并 3 个小表并核对总行数。", tier: "必看", score: 80, url: bili("BV1wNZ1YnEvp", 31), bvid: "BV1wNZ1YnEvp", page: 31 },
+    { title: "按行或列聚合练习", source: "孙兴华", duration: "8:26", why: "用真实 Excel 聚合案例帮助迁移。", task: "给每一行增加来源文件列。", tier: "选看", score: 84, url: bili("BV1L5411W7wD", 11), bvid: "BV1L5411W7wD", page: 11 },
   ],
   8: [
-    { title: "响应状态码", source: "Python 案例讲解", duration: "7:20", why: "先看懂 API 是否请求成功。", url: "https://www.bilibili.com/video/BV1H8411x7uK/" },
-    { title: "Requests 官方快速上手", source: "Requests 官方文档", duration: "配合实操", why: "视频讲概念，官方示例用于核对当前写法。", url: "https://requests.readthedocs.io/en/latest/user/quickstart/" },
+    { title: "requests 基本语法结构", source: "华测在线软件测试", duration: "11:25", why: "从请求到响应形成完整第一印象。", task: "在 PyCharm 写出一次 GET 请求。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 5), bvid: "BV1FkqhB1Ec4", page: 5 },
+    { title: "response 对象剖析", source: "华测在线软件测试", duration: "6:15", why: "看懂状态码、响应正文和 JSON。", task: "打印 status_code 并保存原始响应。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 6), bvid: "BV1FkqhB1Ec4", page: 6 },
+    { title: "requests 发起 GET 请求", source: "华测在线软件测试", duration: "2:36", why: "用短演示巩固当天唯一请求方法。", task: "把 URL 提取成变量并再次运行。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 10), bvid: "BV1FkqhB1Ec4", page: 10 },
+    { title: "Requests 官方快速上手", source: "Requests 官方文档", duration: "按需查阅", why: "核对当前写法，避免只相信视频版本。", task: "只查 GET、JSON 和错误处理示例。", tier: "参考", url: "https://requests.readthedocs.io/en/latest/user/quickstart/" },
   ],
   9: [
-    { title: "Requests 与接口自动化基础", source: "码尚学院官方", duration: "21:43", why: "重点看请求封装和失败处理，不追完整套框架。", url: "https://www.bilibili.com/video/BV1ij411U7Er/" },
+    { title: "requests 配置请求超时", source: "华测在线软件测试", duration: "3:47", why: "避免某一条任务永久卡住整个批次。", task: "给请求加入 timeout=10。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 20), bvid: "BV1FkqhB1Ec4", page: 20 },
+    { title: "requests 异常处理", source: "华测在线软件测试", duration: "2:56", why: "把失败转换成可记录的任务状态。", task: "捕获异常并写入失败原因。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 21), bvid: "BV1FkqhB1Ec4", page: 21 },
+    { title: "多接口业务流程脚本", source: "华测在线软件测试", duration: "5:33", why: "观察多个请求怎样按任务顺序连接。", task: "给任务加入唯一 ID 并保存状态。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 22), bvid: "BV1FkqhB1Ec4", page: 22 },
   ],
   10: [
-    { title: "Playwright 环境安装", source: "自动化测试木森", duration: "12:04", why: "完成浏览器自动化环境准备。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=1" },
-    { title: "页面对象基本操作", source: "自动化测试木森", duration: "7:02", why: "学习打开网页、定位和操作元素。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=3" },
-    { title: "元素定位方法", source: "自动化测试木森", duration: "9:52", why: "对应表单输入和按钮点击。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=4" },
+    { title: "Playwright 环境安装", source: "木森 AI 驱动测试实战", duration: "12:04", why: "完成浏览器自动化环境准备。", task: "在项目解释器安装 playwright 并安装 Chromium。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 1), bvid: "BV1m24HeNEYB", page: 1 },
+    { title: "page 对象基本操作", source: "木森 AI 驱动测试实战", duration: "7:02", why: "学习打开页面和读取页面信息。", task: "打开测试页并打印标题。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 3), bvid: "BV1m24HeNEYB", page: 3 },
+    { title: "元素输入和点击", source: "木森 AI 驱动测试实战", duration: "9:17", why: "直接对应表单自动填写任务。", task: "填写一个输入框并点击提交。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 5), bvid: "BV1m24HeNEYB", page: 5 },
+    { title: "Playwright Python 安装说明", source: "Playwright 官方文档", duration: "按需查阅", why: "安装步骤最容易随版本变化，必须以官方文档为准。", task: "视频命令失效时按官方 Python 步骤执行。", tier: "参考", url: "https://playwright.dev/python/docs/intro" },
   ],
   11: [
-    { title: "元素截图与执行脚本", source: "自动化测试木森", duration: "14:36", why: "用于保存失败现场。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=10" },
-    { title: "Playwright 等待机制", source: "自动化测试木森", duration: "7:26", why: "这是提高网页脚本稳定性的关键。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=14" },
-    { title: "Playwright 脚本录制", source: "自动化测试木森", duration: "5:03", why: "帮助零基础快速看懂页面操作如何变成代码。", url: "https://www.bilibili.com/video/BV1m24HeNEYB/?p=22" },
+    { title: "元素截图与执行脚本", source: "木森 AI 驱动测试实战", duration: "14:36", why: "用于保存失败现场。", task: "给失败任务保存 task_id.png。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 10), bvid: "BV1m24HeNEYB", page: 10 },
+    { title: "Playwright 等待机制", source: "木森 AI 驱动测试实战", duration: "7:26", why: "这是提高网页脚本稳定性的关键。", task: "删除固定 sleep，改为等待元素。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 14), bvid: "BV1m24HeNEYB", page: 14 },
+    { title: "Playwright 脚本录制", source: "木森 AI 驱动测试实战", duration: "5:03", why: "帮助零基础快速看懂页面操作如何变成代码。", task: "录制一次表单流程，再整理生成代码。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 22), bvid: "BV1m24HeNEYB", page: 22 },
   ],
   13: [
-    { title: "CS50P：Libraries", source: "Harvard CS50P", duration: "英文·可看字幕", why: "理解第三方库、命令行参数和包。", url: "https://cs50.harvard.edu/python/2022/weeks/4/" },
-    { title: "CS50P：Unit Tests", source: "Harvard CS50P", duration: "英文·可看字幕", why: "课程带真实问题集，适合建立测试意识。", url: "https://cs50.harvard.edu/python/2022/weeks/5/" },
+    { title: "如何使用 pytest 进行单元测试", source: "隔壁的程序员老王", duration: "12:37", why: "原创短讲，并公开修正过示例细节，可信度较高。", task: "为一个函数写正常与异常两个测试。", tier: "必看", score: 89, url: "https://www.bilibili.com/video/BV1KZWKz3Ek5/", bvid: "BV1KZWKz3Ek5", page: 1 },
+    { title: "零基础入门 SQLite", source: "鱼C-小甲鱼", duration: "13:42", why: "适合了解为什么任务状态可以保存到数据库。", task: "建立 tasks 表并插入一条记录。", tier: "选看", score: 82, url: "https://www.bilibili.com/video/BV1zy411i7UV/", bvid: "BV1zy411i7UV", page: 1 },
+    { title: "argparse 官方教程", source: "Python 官方文档", duration: "按需查阅", why: "命令行参数以标准库当前说明为准。", task: "只完成 --input 一个必填参数。", tier: "参考", url: "https://docs.python.org/zh-cn/3/howto/argparse.html" },
   ],
 };
 
@@ -304,10 +326,23 @@ function SplitPractice({ lesson }: { lesson: Lesson }) {
   return <section className="split-practice"><div className="split-head"><div><span>今日分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "上午 10:00–11:00：看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={time}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>晚上优先完成 Boss 项目；除非白天没看懂，否则不重复刷长视频。</p></section>;
 }
 
-function CuratedLinks({ lesson }: { lesson: Lesson }) {
+function CuratedLinks({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
   const links = courseLinks[lesson.day] ?? [];
-  if (!links.length) return <div className="link-empty">今天没有新视频：以复习、项目或主动回忆为主。</div>;
-  return <div className="course-links">{links.map((link, index) => <a href={link.url} target="_blank" rel="noreferrer" key={link.url}><i>{index + 1}</i><span><b>{link.title}</b><small>{link.source} · {link.duration}</small><em>{link.why}</em></span><strong>打开视频 ↗</strong></a>)}</div>;
+  const [selected, setSelected] = useState<CourseLink | null>(null);
+  useEffect(() => setSelected(null), [lesson.day]);
+  const required = links.filter(link => link.tier === "必看");
+  const requiredSeconds = required.reduce((total, link) => {
+    const [minutes, seconds] = link.duration.split(":").map(Number);
+    return total + (Number.isFinite(minutes) && Number.isFinite(seconds) ? minutes * 60 + seconds : 0);
+  }, 0);
+  const totalLabel = `${Math.floor(requiredSeconds / 60)}分${String(requiredSeconds % 60).padStart(2, "0")}秒`;
+
+  if (!links.length) return <div className="link-empty"><b>今天不需要找新视频</b><span>把注意力留给主动回忆、旧代码修改或毕业项目。</span></div>;
+  return <div className="video-library">
+    <div className="library-summary"><div><small>审核后的观看顺序</small><strong>{required.length} 节必看 · 共 {totalLabel}</strong><span>先完成必看；选看只在没听懂时补充，参考资料遇到版本问题再查。</span></div><button className={watched ? "done" : ""} onClick={onComplete}>{watched ? "✓ 今日视频已完成" : "完成必看后打卡"}</button></div>
+    {selected?.bvid && <div className="lazy-player"><div className="player-head"><div><span>{selected.tier}</span><b>{selected.title}</b></div><button onClick={() => setSelected(null)}>收起播放器</button></div><div className="video-player-wrap"><iframe src={`https://player.bilibili.com/player.html?bvid=${selected.bvid}&page=${selected.page ?? 1}&high_quality=1&danmaku=0&autoplay=0`} title={selected.title} allow="fullscreen" loading="lazy" /></div><div className="player-task"><b>看完马上做：</b>{selected.task}</div></div>}
+    <div className="course-links">{links.map((link, index) => <article className={`course-link-card ${link.tier}`} key={`${link.url}-${index}`}><i>{index + 1}</i><span><span className="link-meta"><mark>{link.tier}</mark>{link.score && <mark className="score">审核 {link.score}</mark>}</span><b>{link.title}</b><small>{link.source} · {link.duration}</small><em>{link.why}</em><u>看完动作：{link.task}</u></span><div className="link-actions">{link.bvid && <button onClick={() => setSelected(link)}>站内播放</button>}<a href={link.url} target="_blank" rel="noreferrer">打开原站 ↗</a></div></article>)}</div>
+  </div>;
 }
 
 const dailySoftware: Record<number, { name: string; use: string; stage: "早上" | "晚上" | "验收" }[]> = {
@@ -422,54 +457,6 @@ function StudyAudio({ lesson }: { lesson: Lesson }) {
 function ClickBurst({ label, kind = "spark" }: { label?: string; kind?: "spark" | "confetti" | "check" }) {
   const pieces = kind === "confetti" ? 10 : 7;
   return <span className={`click-burst ${kind}`} aria-hidden="true">{Array.from({ length: pieces }, (_, index) => <i key={index} />)}{label && <em>{label}</em>}</span>;
-}
-
-function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
-  const videos = curatedVideos[lesson.day] ?? [];
-  const [activeVideo, setActiveVideo] = useState(0);
-  const [finished, setFinished] = useState<number[]>([]);
-
-  useEffect(() => { setActiveVideo(0); setFinished([]); }, [lesson.day]);
-
-  if (!videos.length) return (
-    <section className="video-stage video-pending">
-      <span>视频匹配中</span>
-      <h3>{lesson.title}</h3>
-      <p>这一课不会再使用自动生成视频。平台只会上线已经核对过内容、章节和来源的公开视频。</p>
-    </section>
-  );
-
-  const current = videos[activeVideo];
-  const sourceUrl = `https://www.bilibili.com/video/${current.bvid}/?p=${current.page}`;
-  const embedUrl = `https://player.bilibili.com/player.html?bvid=${current.bvid}&page=${current.page}&high_quality=1&danmaku=0`;
-  function markFinished() {
-    const next = finished.includes(activeVideo) ? finished : [...finished, activeVideo];
-    setFinished(next);
-    if (next.length === videos.length) onComplete();
-    else if (activeVideo < videos.length - 1) setActiveVideo(activeVideo + 1);
-  }
-
-  return (
-    <section className="video-stage curated-stage" aria-label={`${lesson.title}精选视频课`}>
-      <div className="video-top"><span>精选公开视频 · {current.author}</span><b>{watched ? "本组已完成 +20 XP" : `${finished.length} / ${videos.length} 已完成`}</b></div>
-      <div className="curated-layout">
-        <div className="video-player-wrap">
-          <iframe key={`${current.bvid}-${current.page}`} src={embedUrl} title={current.title} allowFullScreen scrolling="no" />
-        </div>
-        <div className="video-guide">
-          <small>第 {activeVideo + 1} 小节 · {current.duration}</small>
-          <h2>{current.title}</h2>
-          <p><b>为什么看：</b>{current.reason}</p>
-          <div><b>看完马上做</b><span>{current.task}</span></div>
-          <a href={sourceUrl} target="_blank" rel="noreferrer">在 Bilibili 打开原视频 ↗</a>
-        </div>
-      </div>
-      <div className="video-lesson-nav">
-        {videos.map((video, index) => <button key={`${video.page}`} className={`${activeVideo === index ? "active" : ""} ${finished.includes(index) ? "done" : ""}`} onClick={() => setActiveVideo(index)}><i>{finished.includes(index) ? "✓" : index + 1}</i><span>{video.title}<small>{video.duration}</small></span></button>)}
-      </div>
-      <div className="video-action"><button onClick={markFinished}>{finished.includes(activeVideo) ? "这一节已完成 ✓" : activeVideo === videos.length - 1 ? "完成本组视频" : "看完了，进入下一节 →"}</button><span>视频版权归原作者所有，平台仅调用官方公开页面。</span></div>
-    </section>
-  );
 }
 
 const phases = [
@@ -610,13 +597,8 @@ export default function Home() {
         <div className="content-grid">
           <div className="main-column">
             <section className="panel video-link-panel">
-              <div className="section-title"><span>↗</span><div><h2>今天的视频链接</h2><p>已经按课程目标筛选；点击后直接进入对应原站小节</p></div></div>
-              <CuratedLinks lesson={lesson} />
-            </section>
-
-            <section className="panel lesson-video-panel">
-              <div className="section-title"><span>▶</span><div><h2>先看精选小节视频</h2><p>按当天主题调用优质公开课程，看一节、练一节</p></div></div>
-              <MicroVideo lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
+              <div className="section-title"><span>▶</span><div><h2>今日审核视频</h2><p>按“必看 → 选看 → 官方参考”排列；播放器仅在点击时加载</p></div></div>
+              <CuratedLinks lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
             </section>
 
             <section className="panel pycharm-panel">
