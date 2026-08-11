@@ -290,26 +290,23 @@ const courseLinks: Record<number, CourseLink[]> = {
     { title: "按行或列聚合练习", source: "孙兴华", duration: "8:26", why: "用真实 Excel 聚合案例帮助迁移。", task: "给每一行增加来源文件列。", tier: "选看", score: 84, url: bili("BV1L5411W7wD", 11), bvid: "BV1L5411W7wD", page: 11 },
   ],
   8: [
-    { title: "requests 基本语法结构", source: "华测在线软件测试", duration: "11:25", why: "从请求到响应形成完整第一印象。", task: "在 PyCharm 写出一次 GET 请求。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 5), bvid: "BV1FkqhB1Ec4", page: 5 },
-    { title: "response 对象剖析", source: "华测在线软件测试", duration: "6:15", why: "看懂状态码、响应正文和 JSON。", task: "打印 status_code 并保存原始响应。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 6), bvid: "BV1FkqhB1Ec4", page: 6 },
-    { title: "requests 发起 GET 请求", source: "华测在线软件测试", duration: "2:36", why: "用短演示巩固当天唯一请求方法。", task: "把 URL 提取成变量并再次运行。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 10), bvid: "BV1FkqhB1Ec4", page: 10 },
+    { title: "Requests：基本介绍与安装", source: "相信努力的意义", duration: "2:55", why: "只说明 requests 是什么并完成安装，不延伸到爬虫职业路线。", task: "在 PyCharm 项目中安装 requests。", tier: "必看", score: 80, url: bili("BV1p54y1a7Lg", 1), bvid: "BV1p54y1a7Lg", page: 1 },
+    { title: "Requests：只发送一个 GET 请求", source: "相信努力的意义", duration: "5:56", why: "只演示当天需要的 GET，不讲测试框架和接口测试岗位内容。", task: "请求测试地址并打印 status_code。", tier: "必看", score: 82, url: bili("BV1p54y1a7Lg", 2), bvid: "BV1p54y1a7Lg", page: 2 },
     { title: "Requests 官方快速上手", source: "Requests 官方文档", duration: "按需查阅", why: "核对当前写法，避免只相信视频版本。", task: "只查 GET、JSON 和错误处理示例。", tier: "参考", url: "https://requests.readthedocs.io/en/latest/user/quickstart/" },
   ],
   9: [
-    { title: "requests 配置请求超时", source: "华测在线软件测试", duration: "3:47", why: "避免某一条任务永久卡住整个批次。", task: "给请求加入 timeout=10。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 20), bvid: "BV1FkqhB1Ec4", page: 20 },
-    { title: "requests 异常处理", source: "华测在线软件测试", duration: "2:56", why: "把失败转换成可记录的任务状态。", task: "捕获异常并写入失败原因。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 21), bvid: "BV1FkqhB1Ec4", page: 21 },
-    { title: "多接口业务流程脚本", source: "华测在线软件测试", duration: "5:33", why: "观察多个请求怎样按任务顺序连接。", task: "给任务加入唯一 ID 并保存状态。", tier: "必看", score: 78, url: bili("BV1FkqhB1Ec4", 22), bvid: "BV1FkqhB1Ec4", page: 22 },
+    { title: "Requests：只学请求异常处理", source: "开发者课堂", duration: "6:47", why: "只覆盖失败如何被捕获，不讲就业、面试或测试框架。", task: "捕获 RequestException 并记录失败原因。", tier: "必看", score: 80, url: bili("BV1Ux411J7Ga", 10), bvid: "BV1Ux411J7Ga", page: 10 },
+    { title: "超时与错误处理官方示例", source: "Requests 官方文档", duration: "按需查阅", why: "timeout 的写法直接以当前官方示例为准。", task: "给请求加入 timeout=10，再故意测试一次错误地址。", tier: "参考", url: "https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts" },
   ],
   10: [
     { title: "只学 Playwright 安装", source: "山豆根行者", duration: "2:42", why: "只完成 PyCharm 环境安装，不在安装阶段讲框架。", task: "安装 playwright 并安装 Chromium。", tier: "必看", score: 77, url: "https://www.bilibili.com/video/BV1LE421F7Zd/", bvid: "BV1LE421F7Zd", page: 1 },
-    { title: "page 对象基本操作", source: "木森 AI 驱动测试实战", duration: "7:02", why: "学习打开页面和读取页面信息。", task: "打开测试页并打印标题。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 3), bvid: "BV1m24HeNEYB", page: 3 },
-    { title: "元素输入和点击", source: "木森 AI 驱动测试实战", duration: "9:17", why: "直接对应表单自动填写任务。", task: "填写一个输入框并点击提交。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 5), bvid: "BV1m24HeNEYB", page: 5 },
+    { title: "第一条浏览器自动化", source: "山豆根行者", duration: "7:13", why: "只完成打开浏览器和页面的第一条脚本。", task: "打开测试页并打印标题。", tier: "必看", score: 82, url: "https://www.bilibili.com/video/BV1xx4y1n7UW/", bvid: "BV1xx4y1n7UW", page: 1 },
+    { title: "定位并填写一个输入框", source: "山豆根行者", duration: "10:51", why: "只跟写定位、输入和读取结果，不进入测试框架设计。", task: "填写一个输入框并读取它的值。", tier: "必看", score: 80, url: "https://www.bilibili.com/video/BV1Ey411h7Bg/", bvid: "BV1Ey411h7Bg", page: 1 },
     { title: "Playwright Python 安装说明", source: "Playwright 官方文档", duration: "按需查阅", why: "安装步骤最容易随版本变化，必须以官方文档为准。", task: "视频命令失效时按官方 Python 步骤执行。", tier: "参考", url: "https://playwright.dev/python/docs/intro" },
   ],
   11: [
-    { title: "Playwright 等待机制", source: "木森 AI 驱动测试实战", duration: "7:26", why: "这是提高网页脚本稳定性的关键。", task: "删除固定 sleep，改为等待元素。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 14), bvid: "BV1m24HeNEYB", page: 14 },
-    { title: "Playwright 脚本录制", source: "木森 AI 驱动测试实战", duration: "5:03", why: "帮助零基础快速看懂页面操作如何变成代码。", task: "录制一次表单流程，再整理生成代码。", tier: "必看", score: 82, url: bili("BV1m24HeNEYB", 22), bvid: "BV1m24HeNEYB", page: 22 },
-    { title: "截图与执行脚本", source: "木森 AI 驱动测试实战", duration: "14:36", why: "内容包含截图和 JavaScript，超出当天核心，因此只作选看。", task: "只跟写 page.screenshot 一行。", tier: "选看", score: 75, url: bili("BV1m24HeNEYB", 10), bvid: "BV1m24HeNEYB", page: 10 },
+    { title: "录制一条浏览器自动化", source: "山豆根行者", duration: "7:24", why: "用录制理解页面操作如何变成代码，不延伸到职业测试体系。", task: "录制一次表单流程，再删掉多余代码。", tier: "必看", score: 82, url: "https://www.bilibili.com/video/BV1Pz421Y74J/", bvid: "BV1Pz421Y74J", page: 1 },
+    { title: "脚本失败了怎样看日志", source: "山豆根行者", duration: "3:38", why: "只解决零基础最需要的失败定位。", task: "制造一次错误定位并读懂第一行报错。", tier: "必看", score: 82, url: "https://www.bilibili.com/video/BV1SBoaYxEU2/", bvid: "BV1SBoaYxEU2", page: 1 },
   ],
   13: [
     { title: "如何使用 pytest 进行单元测试", source: "隔壁的程序员老王", duration: "12:37", why: "原创短讲，并公开修正过示例细节，可信度较高。", task: "为一个函数写正常与异常两个测试。", tier: "必看", score: 89, url: "https://www.bilibili.com/video/BV1KZWKz3Ek5/", bvid: "BV1KZWKz3Ek5", page: 1 },
@@ -339,7 +336,7 @@ function CuratedLinks({ lesson, watched, onComplete }: { lesson: Lesson; watched
 
   if (!links.length) return <div className="link-empty"><b>今天不需要找新视频</b><span>把注意力留给主动回忆、旧代码修改或毕业项目。</span></div>;
   return <div className="video-library">
-    <div className="library-summary"><div><small>审核后的观看顺序</small><strong>{required.length} 节必看 · 共 {totalLabel}</strong><span>先完成必看；选看只在没听懂时补充，参考资料遇到版本问题再查。</span></div><button className={watched ? "done" : ""} onClick={onComplete}>{watched ? "✓ 今日视频已完成" : "完成必看后打卡"}</button></div>
+    <div className="library-summary"><div><small>审核后的观看顺序 · 非就业导向</small><strong>{required.length} 节必看 · 共 {totalLabel}</strong><span>只学当天一个动作；不安排就业班、面试、转行、薪资或“几天精通”内容。</span></div><button className={watched ? "done" : ""} onClick={onComplete}>{watched ? "✓ 今日视频已完成" : "完成必看后打卡"}</button></div>
     {selected?.bvid && <div className="lazy-player"><div className="player-head"><div><span>{selected.tier}</span><b>{selected.title}</b></div><button onClick={() => setSelected(null)}>收起播放器</button></div><div className="video-player-wrap"><iframe src={`https://player.bilibili.com/player.html?bvid=${selected.bvid}&page=${selected.page ?? 1}&high_quality=1&danmaku=0&autoplay=0`} title={selected.title} allow="fullscreen" loading="lazy" /></div><div className="player-task"><b>看完马上做：</b>{selected.task}</div></div>}
     <div className="course-links">{links.map((link, index) => <article className={`course-link-card ${link.tier}`} key={`${link.url}-${index}`}><i>{index + 1}</i><span><span className="link-meta"><mark>{link.tier}</mark>{link.score && <mark className="score">审核 {link.score}</mark>}</span><b>{link.title}</b><small>{link.source} · {link.duration}</small><em>{link.why}</em><u>看完动作：{link.task}</u></span><div className="link-actions">{link.bvid && <button onClick={() => setSelected(link)}>站内播放</button>}<a href={link.url} target="_blank" rel="noreferrer">打开原站 ↗</a></div></article>)}</div>
   </div>;
