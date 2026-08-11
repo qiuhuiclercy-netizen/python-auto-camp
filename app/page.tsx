@@ -227,52 +227,70 @@ const lessons: Lesson[] = [
 
 const storageKey = "py-auto-camp-v1";
 
+type CuratedVideo = {
+  title: string;
+  duration: string;
+  reason: string;
+  task: string;
+  bvid: string;
+  page: number;
+  author: string;
+};
+
+const curatedVideos: Record<number, CuratedVideo[]> = {
+  1: [
+    { title: "新建、书写并运行 Python 文件", duration: "9:45", reason: "先看清代码从哪里输入、怎样运行以及结果出现在哪里。", task: "运行一行 print(\"你好，Python\")。", bvid: "BV1o4411M71o", page: 9, author: "黑马程序员" },
+    { title: "变量的作用", duration: "5:30", reason: "用最小知识量理解“给数据起名字”，暂时不背命名规则。", task: "创建 project_name 并打印它。", bvid: "BV1o4411M71o", page: 15, author: "黑马程序员" },
+    { title: "认识数据类型", duration: "14:59", reason: "建立 str、int、float、bool 的第一层分类，不要求一次记住全部细节。", task: "为文字、整数、小数和是否状态各写一个变量。", bvid: "BV1o4411M71o", page: 20, author: "黑马程序员" },
+    { title: "列表简介", duration: "4:07", reason: "理解为什么批量自动化需要把一组文件放进同一个容器。", task: "建立包含 3 个文件名的列表。", bvid: "BV1o4411M71o", page: 110, author: "黑马程序员" },
+    { title: "字典的应用场景", duration: "5:35", reason: "理解怎样用多个属性描述一个文件，为后续自动化任务做准备。", task: "用字典保存文件名、类型和是否处理。", bvid: "BV1o4411M71o", page: 132, author: "黑马程序员" },
+  ],
+};
+
 function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
-  const scenes = [
-    { kicker: `DAY ${lesson.day} · 今日微课`, title: lesson.title, body: lesson.goal },
-    ...lesson.concepts.map((concept, index) => ({ kicker: `核心概念 ${index + 1}`, title: concept.name, body: concept.plain })),
-    { kicker: "今天要做出来", title: lesson.project, body: lesson.deliverable },
-  ];
-  const [playing, setPlaying] = useState(false);
-  const [scene, setScene] = useState(0);
+  const videos = curatedVideos[lesson.day] ?? [];
+  const [activeVideo, setActiveVideo] = useState(0);
+  const [finished, setFinished] = useState<number[]>([]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => {
-      setScene(current => {
-        if (current >= scenes.length - 1) {
-          window.clearInterval(timer);
-          setPlaying(false);
-          onComplete();
-          return current;
-        }
-        return current + 1;
-      });
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [playing, scenes.length, onComplete]);
+  useEffect(() => { setActiveVideo(0); setFinished([]); }, [lesson.day]);
 
-  function toggle() {
-    if (scene === scenes.length - 1 && !playing) setScene(0);
-    setPlaying(value => !value);
+  if (!videos.length) return (
+    <section className="video-stage video-pending">
+      <span>视频匹配中</span>
+      <h3>{lesson.title}</h3>
+      <p>这一课不会再使用自动生成视频。平台只会上线已经核对过内容、章节和来源的公开视频。</p>
+    </section>
+  );
+
+  const current = videos[activeVideo];
+  const sourceUrl = `https://www.bilibili.com/video/${current.bvid}/?p=${current.page}`;
+  const embedUrl = `https://player.bilibili.com/player.html?bvid=${current.bvid}&page=${current.page}&high_quality=1&danmaku=0`;
+  function markFinished() {
+    const next = finished.includes(activeVideo) ? finished : [...finished, activeVideo];
+    setFinished(next);
+    if (next.length === videos.length) onComplete();
+    else if (activeVideo < videos.length - 1) setActiveVideo(activeVideo + 1);
   }
 
-  const current = scenes[scene];
   return (
-    <section className="video-stage" aria-label={`${lesson.title}动态微课`}>
-      <div className="video-top"><span>动态微课 · 约60秒</span><b>{watched ? "已看完 +20 XP" : `${scene + 1} / ${scenes.length}`}</b></div>
-      <div className="video-scene" key={`${lesson.day}-${scene}`}>
-        <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-        <div className="video-copy"><small>{current.kicker}</small><h2>{current.title}</h2><p>{current.body}</p></div>
-        {scene === scenes.length - 2 && <pre className="video-code"><code>{lesson.code.split("\n").slice(0, 4).join("\n")}</code></pre>}
+    <section className="video-stage curated-stage" aria-label={`${lesson.title}精选视频课`}>
+      <div className="video-top"><span>精选公开视频 · {current.author}</span><b>{watched ? "本组已完成 +20 XP" : `${finished.length} / ${videos.length} 已完成`}</b></div>
+      <div className="curated-layout">
+        <div className="video-player-wrap">
+          <iframe key={`${current.bvid}-${current.page}`} src={embedUrl} title={current.title} allowFullScreen scrolling="no" />
+        </div>
+        <div className="video-guide">
+          <small>第 {activeVideo + 1} 小节 · {current.duration}</small>
+          <h2>{current.title}</h2>
+          <p><b>为什么看：</b>{current.reason}</p>
+          <div><b>看完马上做</b><span>{current.task}</span></div>
+          <a href={sourceUrl} target="_blank" rel="noreferrer">在 Bilibili 打开原视频 ↗</a>
+        </div>
       </div>
-      <div className="video-controls">
-        <button onClick={() => setScene(Math.max(0, scene - 1))} aria-label="上一幕">‹</button>
-        <button className="play" onClick={toggle}>{playing ? "暂停" : scene === scenes.length - 1 ? "重新播放" : "播放微课"}</button>
-        <button onClick={() => { const next = Math.min(scenes.length - 1, scene + 1); setScene(next); if (next === scenes.length - 1) onComplete(); }} aria-label="下一幕">›</button>
+      <div className="video-lesson-nav">
+        {videos.map((video, index) => <button key={`${video.page}`} className={`${activeVideo === index ? "active" : ""} ${finished.includes(index) ? "done" : ""}`} onClick={() => setActiveVideo(index)}><i>{finished.includes(index) ? "✓" : index + 1}</i><span>{video.title}<small>{video.duration}</small></span></button>)}
       </div>
-      <div className="video-progress"><i style={{ width: `${((scene + 1) / scenes.length) * 100}%` }} /></div>
-      <div className="caption">字幕：{current.body}</div>
+      <div className="video-action"><button onClick={markFinished}>{finished.includes(activeVideo) ? "这一节已完成 ✓" : activeVideo === videos.length - 1 ? "完成本组视频" : "看完了，进入下一节 →"}</button><span>视频版权归原作者所有，平台仅调用官方公开页面。</span></div>
     </section>
   );
 }
@@ -311,7 +329,7 @@ function CourseOverview({ completed, onStart }: { completed: number[]; onStart: 
 
       <section className="overview-section method-section">
         <div className="overview-heading"><div><span>每天如何学习</span><h2>一个固定的六步闭环</h2></div><p>先理解，再提取，最后做出成果。</p></div>
-        <div className="method-flow">{["60秒动态微课","翻卡理解概念","即时游戏闯关","跟写并修改代码","完成 Boss 项目","费曼讲解复盘"].map((item, index) => <div key={item}><b>{index + 1}</b><span>{item}</span></div>)}</div>
+        <div className="method-flow">{["精选小节视频","翻卡理解概念","即时游戏闯关","跟写并修改代码","完成 Boss 项目","费曼讲解复盘"].map((item, index) => <div key={item}><b>{index + 1}</b><span>{item}</span></div>)}</div>
         <div className="overview-callout"><div><span>准备好了吗？</span><h3>今天只需要完成今天这一关。</h3><p>平台会自动保存视频、游戏、笔记和通关进度。</p></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? `继续 Day ${completed.length + 1}` : "进入 Day 1"}</button></div>
       </section>
     </main>
@@ -404,7 +422,7 @@ export default function Home() {
         <div className="content-grid">
           <div className="main-column">
             <section className="panel lesson-video-panel">
-              <div className="section-title"><span>▶</span><div><h2>先看一遍动态微课</h2><p>新内容先用画面、字幕和代码片段讲清楚</p></div></div>
+              <div className="section-title"><span>▶</span><div><h2>先看精选小节视频</h2><p>按当天主题调用优质公开课程，看一节、练一节</p></div></div>
               <MicroVideo lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
             </section>
 
