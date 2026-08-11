@@ -508,6 +508,7 @@ export default function Home() {
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [burst, setBurst] = useState("");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
   const [hydrated, setHydrated] = useState(false);
   const lesson = lessons[activeDay - 1];
 
@@ -552,6 +553,17 @@ export default function Home() {
     setBurst("");
     window.setTimeout(() => setBurst(id), 10);
     window.setTimeout(() => setBurst(current => current === id ? "" : current), 900);
+  }
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(lesson.code);
+      setCopyStatus("copied");
+      triggerBurst(`copy-${lesson.day}`);
+    } catch {
+      setCopyStatus("error");
+    }
+    window.setTimeout(() => setCopyStatus("idle"), 1800);
   }
 
   if (showOverview) return <CourseOverview completed={completed} onStart={(day) => { setActiveDay(day); setShowOverview(false); }} />;
@@ -618,7 +630,7 @@ export default function Home() {
 
             <section className="panel code-panel">
               <div className="section-title"><span>02</span><div><h2>跟着敲一遍</h2><p>先运行，再逐行修改</p></div></div>
-              <div className="code-head"><span>today.py</span><button onClick={() => navigator.clipboard.writeText(lesson.code)}>复制代码</button></div>
+              <div className="code-head"><span>today.py</span><button className={`copy-button ${copyStatus}`} onClick={copyCode} aria-live="polite">{copyStatus === "copied" ? "✓ 已复制" : copyStatus === "error" ? "复制失败，请手动选择" : "复制代码"}{burst === `copy-${lesson.day}` && <ClickBurst label="复制成功" kind="check" />}</button></div>
               <pre><code>{lesson.code}</code></pre>
               <div className="code-tip"><b>零基础提示</b>：不要整段背诵。每运行成功一次，就修改一个变量，观察输出怎么变化。</div>
             </section>
