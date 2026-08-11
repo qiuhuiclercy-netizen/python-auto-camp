@@ -334,6 +334,11 @@ function StudyAudio({ lesson }: { lesson: Lesson }) {
   );
 }
 
+function ClickBurst({ label, kind = "spark" }: { label?: string; kind?: "spark" | "confetti" | "check" }) {
+  const pieces = kind === "confetti" ? 10 : 7;
+  return <span className={`click-burst ${kind}`} aria-hidden="true">{Array.from({ length: pieces }, (_, index) => <i key={index} />)}{label && <em>{label}</em>}</span>;
+}
+
 function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
   const videos = curatedVideos[lesson.day] ?? [];
   const [activeVideo, setActiveVideo] = useState(0);
@@ -433,6 +438,7 @@ export default function Home() {
   const [watched, setWatched] = useState<number[]>([]);
   const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [burst, setBurst] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const lesson = lessons[activeDay - 1];
 
@@ -471,6 +477,12 @@ export default function Home() {
     if (!allDone) return;
     setCompleted(prev => prev.includes(lesson.day) ? prev : [...prev, lesson.day]);
     if (activeDay < lessons.length) setActiveDay(activeDay + 1);
+  }
+
+  function triggerBurst(id: string) {
+    setBurst("");
+    window.setTimeout(() => setBurst(id), 10);
+    window.setTimeout(() => setBurst(current => current === id ? "" : current), 900);
   }
 
   if (showOverview) return <CourseOverview completed={completed} onStart={(day) => { setActiveDay(day); setShowOverview(false); }} />;
@@ -521,7 +533,7 @@ export default function Home() {
                 {lesson.concepts.map((c, index) => {
                   const cardId = `${lesson.day}-${index}`;
                   const open = Boolean(flipped[cardId]);
-                  return <button className={`flip-card ${open ? "open" : ""}`} key={c.name} onClick={() => setFlipped({ ...flipped, [cardId]: true })}><span className="card-front"><small>点击翻面</small><strong>{c.name}</strong><i>你能先说出它是什么吗？</i></span><span className="card-back"><small>生活化解释</small><strong>{c.name}</strong><i>{c.plain}</i></span></button>;
+                  return <button className={`flip-card ${open ? "open" : ""}`} key={c.name} onClick={() => { setFlipped({ ...flipped, [cardId]: true }); if (!open) triggerBurst(`card-${cardId}`); }}><span className="card-front"><small>点击翻面</small><strong>{c.name}</strong><i>你能先说出它是什么吗？</i></span><span className="card-back"><small>生活化解释</small><strong>{c.name}</strong><i>{c.plain}</i></span>{burst === `card-${cardId}` && <ClickBurst label="+5 XP" />}</button>;
                 })}
               </div>
             </section>
@@ -537,7 +549,7 @@ export default function Home() {
               <div className="section-title"><span>03</span><div><h2>快速闯关</h2><p>看完微课后立即提取记忆</p></div></div>
               <h3>今天最终需要完成哪个项目？</h3>
               <div className="answer-grid">
-                {[lesson.review[0], lesson.project, lesson.feynman.slice(0, 30) + "…"].map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => setAnswers({ ...answers, [lesson.day]: option })}>{option}</button>)}
+                {[lesson.review[0], lesson.project, lesson.feynman.slice(0, 30) + "…"].map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => { setAnswers({ ...answers, [lesson.day]: option }); if (option === lesson.project) triggerBurst(`quiz-${lesson.day}`); }}>{option}{burst === `quiz-${lesson.day}` && option === lesson.project && <ClickBurst label="答对了！" kind="confetti" />}</button>)}
               </div>
               {answers[lesson.day] && <p className={`game-feedback ${quizCorrect ? "success" : "retry"}`}>{quizCorrect ? "回答正确！你已经抓住了今天的最终成果。+15 XP" : "再想一想：今天要交付的是一个可以运行的成果。"}</p>}
             </section>
@@ -547,7 +559,7 @@ export default function Home() {
               <div className="check-list">
                 {lesson.exercises.map((item, i) => {
                   const id = `${lesson.day}-${i}`;
-                  return <label key={id}><input type="checkbox" checked={Boolean(checks[id])} onChange={e => setChecks({ ...checks, [id]: e.target.checked })} /><span>{item}</span></label>;
+                  return <label key={id}><input type="checkbox" checked={Boolean(checks[id])} onChange={e => { setChecks({ ...checks, [id]: e.target.checked }); if (e.target.checked) triggerBurst(`check-${id}`); }} /><span>{item}</span>{burst === `check-${id}` && <ClickBurst label="完成" kind="check" />}</label>;
                 })}
               </div>
             </section>
