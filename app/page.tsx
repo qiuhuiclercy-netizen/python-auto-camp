@@ -527,6 +527,14 @@ export default function Home() {
               <MicroVideo lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
             </section>
 
+            <section className="panel pycharm-panel">
+              <div className="section-title"><span>⌘</span><div><h2>进入 PyCharm 真实实操</h2><p>网页负责学习引导，PyCharm 负责真正编写、运行和检查代码</p></div></div>
+              {lesson.day === 1 ? <div className="pycharm-ready">
+                <div><small>DAY 1 工程已就绪</small><h3>文件清单统计器</h3><p>项目含有可运行的 <code>main.py</code>、4 项 TODO 和自动检查器。无需安装第三方库。</p><ol><li>下载并解压项目包</li><li>在 PyCharm 选择“文件 → 打开”</li><li>打开项目文件夹并运行 <code>day01/main.py</code></li><li>最后运行 <code>check_day01.py</code>，达到 4/4</li></ol></div>
+                <div className="pycharm-actions"><a href="/downloads/day01-pycharm-lab.zip" download>下载 Day 1 PyCharm 项目</a><span>本机学习目录已经创建，可以直接在 PyCharm 中继续。</span></div>
+              </div> : <div className="pycharm-coming"><b>本日工程正在匹配课程内容</b><span>通过检查后才会上线，避免只有空壳代码。</span></div>}
+            </section>
+
             <section className="panel">
               <div className="section-title"><span>01</span><div><h2>翻卡记忆游戏</h2><p>先猜含义，再点击翻面；每张卡 +5 XP</p></div></div>
               <div className="concept-grid flip-grid">
