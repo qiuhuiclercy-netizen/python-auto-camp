@@ -277,7 +277,49 @@ function MicroVideo({ lesson, watched, onComplete }: { lesson: Lesson; watched: 
   );
 }
 
+const phases = [
+  { number: "01", days: "Day 1—5", title: "读懂 Python", description: "从变量、容器和函数开始，建立输入—处理—输出的程序思维。", color: "orange" },
+  { number: "02", days: "Day 6—7", title: "处理本地数据", description: "掌握 Excel 清洗、合并与结果报告，做出第一类办公自动化工具。", color: "green" },
+  { number: "03", days: "Day 8—12", title: "连接网络与网页", description: "学习 API、重试和浏览器自动化，让脚本能够处理线上任务。", color: "blue" },
+  { number: "04", days: "Day 13—14", title: "做成可靠项目", description: "加入命令行、数据库、测试和文档，完成可复现的毕业项目。", color: "purple" },
+];
+
+function CourseOverview({ completed, onStart }: { completed: number[]; onStart: (day: number) => void }) {
+  const progress = Math.round((completed.length / lessons.length) * 100);
+  return (
+    <main className="overview-page">
+      <header className="overview-hero">
+        <nav><div className="brand overview-brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14天</small></div></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? "继续学习" : "开始第一课"} →</button></nav>
+        <div className="hero-copy"><span className="eyebrow">PYTHON AUTOMATION CAMP</span><h1>先看懂全貌，<br />再开始每天的学习。</h1><p>这不是零散的语法课。14天里，你会沿着一条明确路径，从第一个变量走到一套可运行、可重试、可复现的自动化项目。</p></div>
+        <div className="hero-stats"><div><strong>14</strong><span>天学习路径</span></div><div><strong>12</strong><span>个可运行成果</span></div><div><strong>50+</strong><span>练习与挑战</span></div><div><strong>{progress}%</strong><span>当前完成度</span></div></div>
+      </header>
+
+      <section className="overview-section roadmap-section">
+        <div className="overview-heading"><div><span>学习地图</span><h2>四个阶段，逐步升级</h2></div><p>每个阶段都以上一阶段的代码为基础，不会突然跳到陌生项目。</p></div>
+        <div className="phase-grid">{phases.map(phase => <article className={phase.color} key={phase.number}><div className="phase-top"><b>{phase.number}</b><span>{phase.days}</span></div><h3>{phase.title}</h3><p>{phase.description}</p></article>)}</div>
+      </section>
+
+      <section className="overview-section curriculum-section">
+        <div className="overview-heading"><div><span>完整课程表</span><h2>每天学什么、做出什么</h2></div><p>点击任意一天，可直接进入该课程。</p></div>
+        <div className="curriculum-table">
+          <div className="table-head"><span>天数</span><span>日期</span><span>课程主题</span><span>当日产出</span><span>强度</span><span>状态</span></div>
+          {lessons.map(item => <button className="table-row" key={item.day} onClick={() => onStart(item.day)}>
+            <span className="day-cell">D{String(item.day).padStart(2, "0")}</span><span>{item.date.split(" · ")[0]}</span><span><b>{item.title}</b><small>{item.goal}</small></span><span>{item.project}</span><span><i className={item.play ? "rest" : item.light ? "light" : "normal"}>{item.play ? "游玩日" : item.light ? "轻学习" : item.duration}</i></span><span>{completed.includes(item.day) ? <em className="status-done">已完成</em> : <em>待学习</em>}</span>
+          </button>)}
+        </div>
+      </section>
+
+      <section className="overview-section method-section">
+        <div className="overview-heading"><div><span>每天如何学习</span><h2>一个固定的六步闭环</h2></div><p>先理解，再提取，最后做出成果。</p></div>
+        <div className="method-flow">{["60秒动态微课","翻卡理解概念","即时游戏闯关","跟写并修改代码","完成 Boss 项目","费曼讲解复盘"].map((item, index) => <div key={item}><b>{index + 1}</b><span>{item}</span></div>)}</div>
+        <div className="overview-callout"><div><span>准备好了吗？</span><h3>今天只需要完成今天这一关。</h3><p>平台会自动保存视频、游戏、笔记和通关进度。</p></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? `继续 Day ${completed.length + 1}` : "进入 Day 1"}</button></div>
+      </section>
+    </main>
+  );
+}
+
 export default function Home() {
+  const [showOverview, setShowOverview] = useState(true);
   const [activeDay, setActiveDay] = useState(1);
   const [completed, setCompleted] = useState<number[]>([]);
   const [checks, setChecks] = useState<Record<string, boolean>>({});
@@ -326,6 +368,8 @@ export default function Home() {
     if (activeDay < lessons.length) setActiveDay(activeDay + 1);
   }
 
+  if (showOverview) return <CourseOverview completed={completed} onStart={(day) => { setActiveDay(day); setShowOverview(false); }} />;
+
   return (
     <main className="app-shell">
       <aside className="sidebar">
@@ -335,6 +379,7 @@ export default function Home() {
           <div className="progress-track"><i style={{ width: `${progress}%` }} /></div>
           <small>{completed.length} / 14 天完成</small>
         </div>
+        <button className="overview-link" onClick={() => setShowOverview(true)}><span>⌂</span><div><strong>课程总览</strong><small>课程表与学习地图</small></div></button>
         <nav aria-label="课程目录">
           {lessons.map(item => (
             <button key={item.day} className={`lesson-link ${activeDay === item.day ? "active" : ""} ${completed.includes(item.day) ? "done" : ""}`} onClick={() => setActiveDay(item.day)}>
