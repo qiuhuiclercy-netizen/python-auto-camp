@@ -459,6 +459,50 @@ function ClickBurst({ label, kind = "spark" }: { label?: string; kind?: "spark" 
   return <span className={`click-burst ${kind}`} aria-hidden="true">{Array.from({ length: pieces }, (_, index) => <i key={index} />)}{label && <em>{label}</em>}</span>;
 }
 
+const pronunciationGuide: Record<string, { speech: string; phonetic: string; chinese: string }> = {
+  print: { speech: "print", phonetic: "/prɪnt/", chinese: "打印；显示" },
+  file: { speech: "file", phonetic: "/faɪl/", chinese: "文件" },
+  name: { speech: "name", phonetic: "/neɪm/", chinese: "名称" },
+  file_name: { speech: "file name", phonetic: "/faɪl neɪm/", chinese: "文件名称" },
+  files: { speech: "files", phonetic: "/faɪlz/", chinese: "多个文件" },
+  str: { speech: "string", phonetic: "/strɪŋ/", chinese: "文字类型" },
+  int: { speech: "integer", phonetic: "/ˈɪntɪdʒər/", chinese: "整数类型" },
+  float: { speech: "float", phonetic: "/floʊt/", chinese: "小数类型" },
+  bool: { speech: "boolean", phonetic: "/ˈbuːliən/", chinese: "是否类型" },
+  list: { speech: "list", phonetic: "/lɪst/", chinese: "列表" },
+  dict: { speech: "dictionary", phonetic: "/ˈdɪkʃəneri/", chinese: "字典" },
+  True: { speech: "true", phonetic: "/truː/", chinese: "是；真" },
+  False: { speech: "false", phonetic: "/fɔːls/", chinese: "否；假" },
+  len: { speech: "length", phonetic: "/leŋθ/", chinese: "长度；数量" },
+};
+
+function PronounceWord({ word }: { word: keyof typeof pronunciationGuide }) {
+  const [speaking, setSpeaking] = useState(false);
+  const guide = pronunciationGuide[word];
+
+  function speak(event: React.MouseEvent<HTMLButtonElement>) {
+    event.stopPropagation();
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(guide.speech);
+    utterance.lang = "en-US";
+    utterance.rate = 0.72;
+    const voices = window.speechSynthesis.getVoices();
+    utterance.voice = voices.find(voice => voice.lang.toLowerCase().startsWith("en-us"))
+      ?? voices.find(voice => voice.lang.toLowerCase().startsWith("en"))
+      ?? null;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  return <button type="button" className={`pronounce-word ${speaking ? "speaking" : ""}`} onClick={speak} aria-label={`朗读 ${guide.speech}，中文意思：${guide.chinese}`} title="点击听英文发音">
+    <span className="speaker-icon" aria-hidden="true">{speaking ? "◖)))" : "🔊"}</span>
+    <span><code>{word}</code><small>{guide.phonetic} · {guide.chinese}</small></span>
+  </button>;
+}
+
 const dayOneSteps = [
   { title: "先让 Python 说一句话", code: `print("sales.xlsx")`, before: "现在只做一件事：让结果区显示一个文件名。", parts: [["print", "一个现成命令，意思是“显示出来”"], ["( )", "括号表示把里面的内容交给 print"], ['" "', "引号表示里面是普通文字"], ["sales.xlsx", "真正要显示的文字；中间的点也是文件名的一部分"]] },
   { title: "给这段文字起一个名字", code: `file_name = "sales.xlsx"\nprint(file_name)`, before: "不想每次重写文件名，就先把它保存到 file_name 这个名字下面。", parts: [["file_name", "你自己起的名字，表示“文件名”"], ["=", "把右边的内容保存到左边；这里不是数学等式"], ['"sales.xlsx"', "被保存的真正文字"], ["print(file_name)", "根据名字取出内容，再显示出来"]] },
@@ -499,23 +543,23 @@ function DayOneFoundation() {
     <div className="variable-school">
       <div className="beginner-heading"><small>先认识数据与变量</small><h3>变量不是神秘的“容器”，它是指向一份数据的名字</h3><p>电脑里有一份文字 <code>{`"sales.xlsx"`}</code>。为了以后还能找到它，我们给它起名叫 <code>file_name</code>。可以暂时想成“盒子标签”，但真正重要的是：左边是名字，右边是数据。</p></div>
       <div className="variable-equation"><div><code>file_name</code><b>变量名</b><span>你给数据起的英文名字</span></div><i>=</i><div><code>{`"sales.xlsx"`}</code><b>数据值</b><span>真正需要保存的文件名</span></div></div>
-      <div className="word-translation"><code>file</code><span>文件</span><b>+</b><code>name</code><span>名称</span><b>→</b><code>file_name</code><span>文件名称</span><em>下划线 _ 用来把两个英文单词连接成一个变量名</em></div>
+      <div className="word-translation"><PronounceWord word="file" /><b>+</b><PronounceWord word="name" /><b>→</b><PronounceWord word="file_name" /><em>点击带小喇叭的单词可以听发音。下划线 _ 用来把两个英文单词连接成一个变量名。</em></div>
       <div className="variable-compare"><article><b>变量名可以换</b><code>{`my_file = "sales.xlsx"`}</code><span>名字换成 my_file，保存的内容仍然相同。</span></article><article><b>数据值也可以换</b><code>{`file_name = "photo.jpg"`}</code><span>变量仍叫 file_name，但现在保存的是另一份文字。</span></article><article><b>不要加引号的情况</b><code>print(file_name)</code><span>这里要取变量里的内容；如果写成 {`"file_name"`}，只会显示这几个英文字母。</span></article></div>
     </div>
     <div className="type-school">
       <div className="beginner-heading"><small>什么时候用哪一种数据类型？</small><h3>先问“这份数据以后要拿来做什么”</h3><p>类型不是按长相决定，而是按用途决定。会不会计算、是不是只有两种状态，是最重要的判断线索。</p></div>
-      <div className="type-grid">{dayOneTypes.map(type => <article key={type.code}><div><code>{type.code}</code><b>{type.chinese}</b></div><pre>{type.example}</pre><p><strong>什么时候用：</strong>{type.use}</p><p><strong>容易误解：</strong>{type.caution}</p></article>)}</div>
+      <div className="type-grid">{dayOneTypes.map(type => <article key={type.code}><div><PronounceWord word={type.code as "str" | "int" | "float" | "bool"} /><b>{type.chinese}</b></div><pre>{type.example}</pre><p><strong>什么时候用：</strong>{type.use}</p><p><strong>容易误解：</strong>{type.caution}</p></article>)}</div>
       <div className="type-decision"><b>小白判断顺序</b><span>只有“是/否”两种答案？→ bool</span><span>需要做数学计算？→ 有小数用 float，没有小数用 int</span><span>其余名称、编号、路径和说明 → str</span></div>
     </div>
     <div className="container-school">
       <div className="beginner-heading"><small>列表和字典为什么不是一回事？</small><h3>列表管“一批东西”，字典管“一个东西的多项说明”</h3></div>
-      <div className="container-compare"><article><mark>今天必须掌握</mark><h4>列表 list</h4><code>{`["sales.xlsx", "photo.jpg"]`}</code><p>这里有两个角色相同的东西：它们都是文件名。方括号把它们按顺序放成一份清单。</p><div><span>[ ] → 一份列表</span><span>, → 分开两项</span><span>每个引号 → 一项文字</span></div></article><article className="optional"><mark>今天只看懂，不要求使用</mark><h4>字典 dict</h4><code>{`{"name": "sales.xlsx", "type": "excel"}`}</code><p>这里描述的是同一个文件：它有名称，也有类型。花括号里是一组“说明名称 → 说明内容”。</p><div><span>{`{ } → 一份字典`}</span><span>: → 左边对应右边</span><span>, → 分开两项说明</span></div></article></div>
+      <div className="container-compare"><article><mark>今天必须掌握</mark><h4>列表 <PronounceWord word="list" /></h4><code>{`["sales.xlsx", "photo.jpg"]`}</code><p>这里有两个角色相同的东西：它们都是文件名。方括号把它们按顺序放成一份清单。</p><div><span>[ ] → 一份列表</span><span>, → 分开两项</span><span>每个引号 → 一项文字</span></div></article><article className="optional"><mark>今天只看懂，不要求使用</mark><h4>字典 <PronounceWord word="dict" /></h4><code>{`{"name": "sales.xlsx", "type": "excel"}`}</code><p>这里描述的是同一个文件：它有名称，也有类型。花括号里是一组“说明名称 → 说明内容”。</p><div><span>{`{ } → 一份字典`}</span><span>: → 左边对应右边</span><span>, → 分开两项说明</span></div></article></div>
       <p className="container-rule">如果你只是保存多个文件名，用列表；如果以后要记录一个文件的名称、类型和处理状态，再使用字典。第一天不把两者嵌套在一起。</p>
     </div>
     <div className="foundation-track">{dayOneSteps.map((item, index) => <button key={item.title} className={step === index ? "active" : ""} onClick={() => setStep(index)}><i>{index + 1}</i><span>{item.title}</span></button>)}</div>
     <div className="foundation-detail">
       <div><small>第 {step + 1} 步</small><h3>{current.title}</h3><p>{current.before}</p><pre><code>{current.code}</code></pre></div>
-      <dl>{current.parts.map(([symbol, meaning]) => <div key={symbol}><dt>{symbol}</dt><dd>{meaning}</dd></div>)}</dl>
+      <dl>{current.parts.map(([symbol, meaning]) => <div key={symbol}><dt>{symbol in pronunciationGuide ? <PronounceWord word={symbol as keyof typeof pronunciationGuide} /> : symbol}</dt><dd>{meaning}</dd></div>)}</dl>
     </div>
     <div className="foundation-nav"><button disabled={step === 0} onClick={() => setStep(value => value - 1)}>← 上一步</button><span>{step + 1} / 4</span><button disabled={step === dayOneSteps.length - 1} onClick={() => setStep(value => value + 1)}>下一步 →</button></div>
     <div className="line-translations"><div className="beginner-heading"><small>整段代码逐行翻译</small><h3>每一行英文下面都有对应中文</h3></div>{dayOneTranslations.map(item => <div key={item.code}><code>{item.code}</code><span>{item.chinese}</span></div>)}</div>
