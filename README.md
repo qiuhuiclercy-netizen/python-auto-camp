@@ -31,6 +31,18 @@ npm run dev
 
 打开终端输出的本地地址即可使用。
 
+## 分享离线 ZIP 包
+
+如果希望别人断网使用课程，请先生成离线发布包：
+
+```bash
+npm run offline:package
+```
+
+生成的文件位于项目外层 `outputs/python-auto-camp-offline.zip`。对方解压后无需安装 Node.js 或项目依赖，只需安装 Python 3，然后双击 `start.command`（macOS/Linux）或 `start.bat`（Windows），即可打开本地课程页面。
+
+离线包包含课程页面、交互练习、浏览器本地进度和 Day 1 实操资料。Bilibili、官方文档等外部视频/网页链接仍需要网络；项目不会复制或重新分发第三方视频。
+
 ## 部署与自定义域名
 
 ### 方案一：继续使用当前在线版本
