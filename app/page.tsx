@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type Lesson = {
   day: number;
-  date: string;
   title: string;
   level: string;
   duration: string;
@@ -22,7 +21,7 @@ type Lesson = {
 
 const lessons: Lesson[] = [
   {
-    day: 1, date: "8月12日 · 周三", title: "从一行代码开始：文字、变量与列表", level: "真正的起点", duration: "145 分钟",
+    day: 1, title: "从一行代码开始：文字、变量与列表", level: "真正的起点", duration: "145 分钟",
     goal: "看懂每一个符号的作用，并让 Python 保存两个文件名、显示整份清单、最后数出数量。",
     concepts: [
       { name: "print( )", plain: "让 Python 把括号里面的内容显示出来。括号表示：把这份内容交给 print。" },
@@ -40,7 +39,7 @@ const lessons: Lesson[] = [
     review: ["print 后面的括号有什么用？", "为什么文件名需要引号？", "等号左右两边分别是什么？", "方括号和逗号分别做什么？"],
   },
   {
-    day: 2, date: "8月13日 · 周四", title: "条件、循环与函数", level: "基础", duration: "145 分钟",
+    day: 2, title: "条件、循环与函数", level: "基础", duration: "145 分钟",
     goal: "让程序自动判断、重复处理，并把步骤封装成可以反复调用的小工具。",
     concepts: [
       { name: "if", plain: "像分拣员：满足条件走这条路，否则走另一条路。" },
@@ -55,7 +54,7 @@ const lessons: Lesson[] = [
     review: ["不看代码写出一个 if", "for 循环中的单个变量代表什么？", "函数的输入、处理、输出分别在哪里？"],
   },
   {
-    day: 3, date: "8月14日 · 周五", title: "文件路径与异常处理", level: "基础", duration: "145 分钟",
+    day: 3, title: "文件路径与异常处理", level: "基础", duration: "145 分钟",
     goal: "安全地查看和整理文件，并让脚本遇到错误时给出清楚提示。",
     concepts: [
       { name: "Path", plain: "Python 里的智能路径对象，可以拼接路径、检查存在性和读取后缀。" },
@@ -70,7 +69,7 @@ const lessons: Lesson[] = [
     review: ["相对路径与绝对路径是什么？", "Path.exists() 返回什么？", "except 什么时候执行？"],
   },
   {
-    day: 4, date: "8月15日 · 周六", title: "轻学习：配置、CSV 与日志", level: "复习日", duration: "120 分钟",
+    day: 4, title: "轻学习：配置、CSV 与日志", level: "复习日", duration: "120 分钟",
     goal: "让文件整理器无需改代码就能调整规则，并留下可追踪的运行记录。",
     concepts: [
       { name: "JSON 配置", plain: "把容易变化的规则放到程序外面。" },
@@ -85,18 +84,18 @@ const lessons: Lesson[] = [
     review: ["重写一个函数", "解释 dry_run", "指出配置和业务逻辑的边界"], light: true,
   },
   {
-    day: 5, date: "8月16日 · 周日", title: "游玩日：5分钟提取练习", level: "休息", duration: "5 分钟",
+    day: 5, title: "休息单元：5分钟提取练习", level: "休息", duration: "5 分钟",
     goal: "不写代码，只通过主动回忆加固记忆。",
     concepts: [{ name: "主动提取", plain: "先不看答案，逼大脑从记忆里把知识取出来；想不起来再查看。" }],
-    code: `# 今天不写代码，安心休息。`,
+    code: `# 本单元不写代码，安心休息。`,
     exercises: ["口头说出函数的输入—处理—输出"],
     project: "无",
-    deliverable: "完成5分钟口述；11:00出发；晚归不补课。",
+    deliverable: "完成5分钟口述；当天不写代码，也不补课。",
     feynman: "把函数解释成一台机器，讲给完全没学过编程的人听。",
     review: ["参数是什么？", "return 是什么？"], play: true,
   },
   {
-    day: 6, date: "8月17日 · 周一", title: "Excel 数据清洗", level: "自动化", duration: "145 分钟",
+    day: 6, title: "Excel 数据清洗", level: "自动化", duration: "145 分钟",
     goal: "用 pandas 读取、检查、清洗并导出100行表格数据。",
     concepts: [
       { name: "DataFrame", plain: "进入 Python 后的一张二维表：有行、有列、可筛选。" },
@@ -111,7 +110,7 @@ const lessons: Lesson[] = [
     review: ["读取—处理—保存三段分别是什么？", "为什么去重前要确认业务主键？"],
   },
   {
-    day: 7, date: "8月18日 · 周二", title: "批量合并 Excel", level: "自动化", duration: "145 分钟",
+    day: 7, title: "批量合并 Excel", level: "自动化", duration: "145 分钟",
     goal: "批量读取多个Excel，处理字段差异并生成可审计的合并报告。",
     concepts: [
       { name: "批量读取", plain: "先找到所有目标文件，再逐个读取，单个失败不能中断全部。" },
@@ -126,7 +125,7 @@ const lessons: Lesson[] = [
     review: ["concat 的输入是什么？", "为什么保留来源文件？", "空文件应该进入哪里？"],
   },
   {
-    day: 8, date: "8月19日 · 周三", title: "API 与 JSON 数据", level: "联网自动化", duration: "145 分钟",
+    day: 8, title: "API 与 JSON 数据", level: "联网自动化", duration: "145 分钟",
     goal: "理解请求—响应流程，下载 JSON 并安全转换为 CSV。",
     concepts: [
       { name: "API", plain: "两个程序约定好的服务窗口：你按格式提交请求，它按格式返回数据。" },
@@ -141,7 +140,7 @@ const lessons: Lesson[] = [
     review: ["请求包含什么？", "响应包含什么？", "为什么必须设置 timeout？"],
   },
   {
-    day: 9, date: "8月20日 · 周四", title: "批量 API、重试与断点续跑", level: "可靠性", duration: "145 分钟",
+    day: 9, title: "批量 API、重试与断点续跑", level: "可靠性", duration: "145 分钟",
     goal: "让50条任务中的个别失败不影响整体，并能从中断处继续。",
     concepts: [
       { name: "重试", plain: "只对可能短暂恢复的错误再尝试，并限制次数。" },
@@ -156,7 +155,7 @@ const lessons: Lesson[] = [
     review: ["哪些错误值得重试？", "如何证明没有漏任务？", "ID为什么重要？"],
   },
   {
-    day: 10, date: "8月21日 · 周五", title: "浏览器自动化基础", level: "网页自动化", duration: "145 分钟",
+    day: 10, title: "浏览器自动化基础", level: "网页自动化", duration: "145 分钟",
     goal: "让浏览器自动打开页面、定位元素、填写表单、读取结果并截图。",
     concepts: [
       { name: "元素", plain: "网页中的输入框、按钮、链接和表格。" },
@@ -171,7 +170,7 @@ const lessons: Lesson[] = [
     review: ["定位、等待、操作的顺序是什么？", "为什么不推荐固定等待5秒？"],
   },
   {
-    day: 11, date: "8月22日 · 周六", title: "轻学习：增强网页脚本稳定性", level: "复习日", duration: "120 分钟",
+    day: 11, title: "轻学习：增强网页脚本稳定性", level: "复习日", duration: "120 分钟",
     goal: "通过故障演练，让浏览器脚本失败时可定位、可恢复。",
     concepts: [
       { name: "显式等待", plain: "等待一个明确条件，而不是盲等固定秒数。" },
@@ -186,18 +185,18 @@ const lessons: Lesson[] = [
     review: ["失败现场要保存什么？", "稳定选择器有什么特征？"], light: true,
   },
   {
-    day: 12, date: "8月23日 · 周日", title: "游玩日：API 流程回忆", level: "休息", duration: "5 分钟",
+    day: 12, title: "休息单元：API 流程回忆", level: "休息", duration: "5 分钟",
     goal: "用一段完整口述保持 API 知识的提取强度。",
     concepts: [{ name: "请求链路", plain: "任务数据 → 请求 → 状态码 → JSON → 校验 → 保存。" }],
-    code: `# 今天不写代码，回忆完整流程即可。`,
+    code: `# 本单元不写代码，回忆完整流程即可。`,
     exercises: ["不看资料说出 API 请求到保存的6个步骤"],
     project: "无",
-    deliverable: "5分钟回忆完成；全天游玩；晚归直接休息。",
+    deliverable: "5分钟回忆完成；当天不写代码，也不补课。",
     feynman: "把 API 解释成餐厅点餐窗口，分别对应请求、参数、状态码和响应。",
     review: ["超时在哪里处理？", "原始响应为什么要保留？"], play: true,
   },
   {
-    day: 13, date: "8月24日 · 周一", title: "命令行、SQLite 与工程化", level: "工程化", duration: "145 分钟",
+    day: 13, title: "命令行、SQLite 与工程化", level: "工程化", duration: "145 分钟",
     goal: "把单文件脚本整理成别人也能安装、运行、测试的项目。",
     concepts: [
       { name: "argparse", plain: "运行脚本时从命令行传入文件和配置，不把路径写死。" },
@@ -212,8 +211,8 @@ const lessons: Lesson[] = [
     review: ["为什么不把路径写死？", "测试如何帮助重构？", "任务状态为什么适合数据库？"],
   },
   {
-    day: 14, date: "8月25日 · 周二", title: "综合毕业项目", level: "毕业", duration: "180 分钟",
-    goal: "把两周能力组合成一条可运行、可追踪、可恢复的自动化流水线。",
+    day: 14, title: "综合毕业项目", level: "毕业", duration: "180 分钟",
+    goal: "把前面学习单元的能力组合成一条可运行、可追踪、可恢复的自动化流水线。",
     concepts: [
       { name: "流水线", plain: "输入、校验、处理、重试、保存、报告按顺序连接。" },
       { name: "可审计", plain: "任何结果都能通过任务ID、原始响应和日志追溯。" },
@@ -319,11 +318,11 @@ const courseLinks: Record<number, CourseLink[]> = {
 };
 
 function SplitPractice({ lesson }: { lesson: Lesson }) {
-  if (lesson.play) return <section className="split-practice rest"><div><span>今天不分屏</span><h3>只做 5 分钟主动回忆</h3></div><p>游玩日不打开 PyCharm，不补课，保持学习节奏即可。</p></section>;
+  if (lesson.play) return <section className="split-practice rest"><div><span>本单元不分屏</span><h3>只做 5 分钟主动回忆</h3></div><p>休息单元不打开 PyCharm，不补课，保持学习节奏即可。</p></section>;
   const steps = lesson.light
-    ? [["10 分钟", "左屏", "复习视频或旧错题"], ["35 分钟", "右屏", "在 PyCharm 修改旧项目"], ["15 分钟", "双屏", "运行检查＋费曼复述"]]
-    : [["15 分钟", "左屏", "观看 1 个小节并暂停"], ["25 分钟", "右屏", "在 PyCharm 跟写和修改"], ["10 分钟", "双屏", "对照任务运行检查"], ["10 分钟", "右屏", "记录报错与一句总结"]];
-  return <section className="split-practice"><div className="split-head"><div><span>今日分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "上午 10:00–11:00：看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={`${time}-${index}`}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>晚上优先完成 Boss 项目；除非白天没看懂，否则不重复刷长视频。</p></section>;
+    ? [["复习", "左屏", "复习视频或旧错题"], ["修改", "右屏", "在 PyCharm 修改旧项目"], ["复盘", "双屏", "运行检查＋费曼复述"]]
+    : [["输入", "左屏", "观看 1 个小节并暂停"], ["练习", "右屏", "在 PyCharm 跟写和修改"], ["检查", "双屏", "对照任务运行检查"], ["记录", "右屏", "记录报错与一句总结"]];
+  return <section className="split-practice"><div className="split-head"><div><span>本单元分屏练习</span><h3>{lesson.light ? "轻学习：视频少看，旧代码多改" : "看一段，马上写一段"}</h3></div><b>左 40% 课程 · 右 60% PyCharm</b></div><div className="split-steps">{steps.map(([time, screen, action], index) => <div key={`${time}-${index}`}><i>{index + 1}</i><time>{time}</time><strong>{screen}</strong><span>{action}</span></div>)}</div><p>本单元优先完成 Boss 项目；除非输入环节没看懂，否则不重复刷长视频。</p></section>;
 }
 
 function CuratedLinks({ lesson, watched, onComplete }: { lesson: Lesson; watched: boolean; onComplete: () => void }) {
@@ -337,34 +336,34 @@ function CuratedLinks({ lesson, watched, onComplete }: { lesson: Lesson; watched
   }, 0);
   const totalLabel = `${Math.floor(requiredSeconds / 60)}分${String(requiredSeconds % 60).padStart(2, "0")}秒`;
 
-  if (!links.length) return <div className="link-empty"><b>今天不需要找新视频</b><span>把注意力留给主动回忆、旧代码修改或毕业项目。</span></div>;
+  if (!links.length) return <div className="link-empty"><b>本单元不需要找新视频</b><span>把注意力留给主动回忆、旧代码修改或毕业项目。</span></div>;
   return <div className="video-library">
-    <div className="library-summary"><div><small>审核后的观看顺序 · 非就业导向</small><strong>{required.length} 节必看 · 共 {totalLabel}</strong><span>只学当天一个动作；不安排就业班、面试、转行、薪资或“几天精通”内容。</span></div><button className={watched ? "done" : ""} onClick={onComplete}>{watched ? "✓ 今日视频已完成" : "完成必看后打卡"}</button></div>
+    <div className="library-summary"><div><small>审核后的观看顺序 · 非就业导向</small><strong>{required.length} 节必看 · 共 {totalLabel}</strong><span>只学本单元一个动作；不安排就业班、面试、转行、薪资或“几天精通”内容。</span></div><button className={watched ? "done" : ""} onClick={onComplete}>{watched ? "✓ 本单元视频已完成" : "完成必看后打卡"}</button></div>
     {selected?.bvid && <div className="lazy-player"><div className="player-head"><div><span>{selected.tier}</span><b>{selected.title}</b></div><button onClick={() => setSelected(null)}>收起播放器</button></div><div className="video-player-wrap"><iframe src={`https://player.bilibili.com/player.html?bvid=${selected.bvid}&page=${selected.page ?? 1}&high_quality=1&danmaku=0&autoplay=0`} title={selected.title} allow="fullscreen" loading="lazy" /></div><div className="player-task"><b>看完马上做：</b>{selected.task}</div></div>}
     <div className="course-links">{links.map((link, index) => <article className={`course-link-card ${link.tier}`} key={`${link.url}-${index}`}><i>{index + 1}</i><span><span className="link-meta"><mark>{link.tier}</mark>{link.score && <mark className="score">审核 {link.score}</mark>}</span><b>{link.title}</b><small>{link.source} · {link.duration}</small><em>{link.why}</em><u>看完动作：{link.task}</u></span><div className="link-actions">{link.bvid && <button onClick={() => setSelected(link)}>站内播放</button>}<a href={link.url} target="_blank" rel="noreferrer">打开原站 ↗</a></div></article>)}</div>
   </div>;
 }
 
-const dailySoftware: Record<number, { name: string; use: string; stage: "早上" | "晚上" | "验收" }[]> = {
-  1: [{ name: "课程网页", use: "看变量、类型、列表和字典小节", stage: "早上" }, { name: "PyCharm", use: "修改 Day 1 文件清单统计器", stage: "晚上" }, { name: "终端", use: "运行 main.py 和 4 项检查", stage: "验收" }],
-  2: [{ name: "课程网页", use: "看判断、循环与函数", stage: "早上" }, { name: "PyCharm", use: "拆分并调试 5 个函数", stage: "晚上" }, { name: "终端", use: "运行测试数据", stage: "验收" }],
-  3: [{ name: "课程网页", use: "看文件、路径与异常", stage: "早上" }, { name: "Finder", use: "准备安全的测试文件夹", stage: "晚上" }, { name: "PyCharm＋终端", use: "编写、dry run、核对结果", stage: "验收" }],
-  4: [{ name: "课程网页", use: "复习 CSV、配置与文件读取", stage: "早上" }, { name: "PyCharm", use: "加入配置和日志", stage: "晚上" }, { name: "Numbers/Excel", use: "打开 report.csv 核对结果", stage: "验收" }],
-  5: [{ name: "课程网页", use: "完成 5 分钟主动回忆", stage: "早上" }],
-  6: [{ name: "课程网页", use: "看 pandas 读取与去重", stage: "早上" }, { name: "PyCharm", use: "编写 Excel 清洗器", stage: "晚上" }, { name: "Excel", use: "对照原表与输出表", stage: "验收" }],
-  7: [{ name: "课程网页", use: "看筛选与 Excel 目录", stage: "早上" }, { name: "Finder＋PyCharm", use: "准备多文件并批量合并", stage: "晚上" }, { name: "Excel", use: "核对行数、字段和来源", stage: "验收" }],
-  8: [{ name: "课程网页", use: "看状态码与 requests", stage: "早上" }, { name: "PyCharm", use: "编写 API 下载器", stage: "晚上" }, { name: "终端", use: "运行并检查 JSON/CSV", stage: "验收" }],
-  9: [{ name: "课程网页", use: "看请求封装与错误处理", stage: "早上" }, { name: "PyCharm", use: "实现重试和断点续跑", stage: "晚上" }, { name: "终端", use: "连续运行两次验证跳过逻辑", stage: "验收" }],
-  10: [{ name: "课程网页", use: "看 Playwright 环境与定位", stage: "早上" }, { name: "PyCharm＋浏览器", use: "编写并观察表单自动化", stage: "晚上" }, { name: "终端", use: "运行 10 条测试数据", stage: "验收" }],
-  11: [{ name: "课程网页", use: "看等待、截图与录制", stage: "早上" }, { name: "PyCharm＋浏览器", use: "制造并修复 3 类故障", stage: "晚上" }, { name: "Finder", use: "检查失败截图与日志", stage: "验收" }],
-  12: [{ name: "课程网页", use: "完成 API 流程回忆", stage: "早上" }],
-  13: [{ name: "课程网页", use: "看库、命令行与测试", stage: "早上" }, { name: "PyCharm", use: "拆分项目模块并写测试", stage: "晚上" }, { name: "终端", use: "运行 pytest 和命令行参数", stage: "验收" }],
-  14: [{ name: "课程网页", use: "确认毕业项目验收标准", stage: "早上" }, { name: "PyCharm", use: "完成自动化流水线", stage: "晚上" }, { name: "终端＋输出文件", use: "跑满测试并核对 100 条任务", stage: "验收" }],
+const dailySoftware: Record<number, { name: string; use: string; stage: "输入" | "实操" | "验收" }[]> = {
+  1: [{ name: "课程网页", use: "看变量、类型、列表和字典小节", stage: "输入" }, { name: "PyCharm", use: "修改第 1 天文件清单统计器", stage: "实操" }, { name: "终端", use: "运行 main.py 和 4 项检查", stage: "验收" }],
+  2: [{ name: "课程网页", use: "看判断、循环与函数", stage: "输入" }, { name: "PyCharm", use: "拆分并调试 5 个函数", stage: "实操" }, { name: "终端", use: "运行测试数据", stage: "验收" }],
+  3: [{ name: "课程网页", use: "看文件、路径与异常", stage: "输入" }, { name: "Finder", use: "准备安全的测试文件夹", stage: "实操" }, { name: "PyCharm＋终端", use: "编写、dry run、核对结果", stage: "验收" }],
+  4: [{ name: "课程网页", use: "复习 CSV、配置与文件读取", stage: "输入" }, { name: "PyCharm", use: "加入配置和日志", stage: "实操" }, { name: "Numbers/Excel", use: "打开 report.csv 核对结果", stage: "验收" }],
+  5: [{ name: "课程网页", use: "完成 5 分钟主动回忆", stage: "输入" }],
+  6: [{ name: "课程网页", use: "看 pandas 读取与去重", stage: "输入" }, { name: "PyCharm", use: "编写 Excel 清洗器", stage: "实操" }, { name: "Excel", use: "对照原表与输出表", stage: "验收" }],
+  7: [{ name: "课程网页", use: "看筛选与 Excel 目录", stage: "输入" }, { name: "Finder＋PyCharm", use: "准备多文件并批量合并", stage: "实操" }, { name: "Excel", use: "核对行数、字段和来源", stage: "验收" }],
+  8: [{ name: "课程网页", use: "看状态码与 requests", stage: "输入" }, { name: "PyCharm", use: "编写 API 下载器", stage: "实操" }, { name: "终端", use: "运行并检查 JSON/CSV", stage: "验收" }],
+  9: [{ name: "课程网页", use: "看请求封装与错误处理", stage: "输入" }, { name: "PyCharm", use: "实现重试和断点续跑", stage: "实操" }, { name: "终端", use: "连续运行两次验证跳过逻辑", stage: "验收" }],
+  10: [{ name: "课程网页", use: "看 Playwright 环境与定位", stage: "输入" }, { name: "PyCharm＋浏览器", use: "编写并观察表单自动化", stage: "实操" }, { name: "终端", use: "运行 10 条测试数据", stage: "验收" }],
+  11: [{ name: "课程网页", use: "看等待、截图与录制", stage: "输入" }, { name: "PyCharm＋浏览器", use: "制造并修复 3 类故障", stage: "实操" }, { name: "Finder", use: "检查失败截图与日志", stage: "验收" }],
+  12: [{ name: "课程网页", use: "完成 API 流程回忆", stage: "输入" }],
+  13: [{ name: "课程网页", use: "看库、命令行与测试", stage: "输入" }, { name: "PyCharm", use: "拆分项目模块并写测试", stage: "实操" }, { name: "终端", use: "运行 pytest 和命令行参数", stage: "验收" }],
+  14: [{ name: "课程网页", use: "确认毕业项目验收标准", stage: "输入" }, { name: "PyCharm", use: "完成自动化流水线", stage: "实操" }, { name: "终端＋输出文件", use: "跑满测试并核对 100 条任务", stage: "验收" }],
 };
 
 function DailySoftware({ lesson }: { lesson: Lesson }) {
   const tools = dailySoftware[lesson.day] ?? [];
-  return <section className="daily-software"><div className="software-heading"><span>今日软件路线</span><h3>只打开今天真正需要的软件</h3></div><div className="software-flow">{tools.map((tool, index) => <div key={`${tool.stage}-${tool.name}`}><i>{index + 1}</i><small>{tool.stage}</small><b>{tool.name}</b><span>{tool.use}</span></div>)}</div></section>;
+  return <section className="daily-software"><div className="software-heading"><span>本单元软件路线</span><h3>只打开这一单元真正需要的软件</h3></div><div className="software-flow">{tools.map((tool, index) => <div key={`${tool.stage}-${tool.name}`}><i>{index + 1}</i><small>{tool.stage}</small><b>{tool.name}</b><span>{tool.use}</span></div>)}</div></section>;
 }
 
 function StudyAudio({ lesson }: { lesson: Lesson }) {
@@ -391,9 +390,9 @@ function StudyAudio({ lesson }: { lesson: Lesson }) {
     }
     const text = [
       `第 ${lesson.day} 天，${lesson.title}。`,
-      `今天的目标是：${lesson.goal}`,
+      `本单元的目标是：${lesson.goal}`,
       ...lesson.concepts.map(item => `${item.name}。${item.plain}`),
-      `今天的项目是：${lesson.project}。`,
+      `本单元的项目是：${lesson.project}。`,
       `完成标准：${lesson.deliverable}`,
     ].join("。\n");
     const utterance = new SpeechSynthesisUtterance(text);
@@ -539,7 +538,7 @@ function DayOneFoundation() {
 
   return <section className="panel day-one-foundation">
     <div className="section-title"><span>00</span><div><h2>先别复制：看懂这 4 个小台阶</h2><p>每一步只增加一个新东西，并说明它和下一步的关系</p></div></div>
-    <div className="day-one-why"><b>今天到底在做什么？</b><span>显示一个文件名 → 保存它 → 把多个文件名放成清单 → 数出清单数量。最终成果只是这四步的组合，不是突然出现的新项目。</span></div>
+    <div className="day-one-why"><b>第 1 天到底在做什么？</b><span>显示一个文件名 → 保存它 → 把多个文件名放成清单 → 数出清单数量。最终成果只是这四步的组合，不是突然出现的新项目。</span></div>
     <div className="variable-school">
       <div className="beginner-heading"><small>先认识数据与变量</small><h3>变量不是神秘的“容器”，它是指向一份数据的名字</h3><p>电脑里有一份文字 <code>{`"sales.xlsx"`}</code>。为了以后还能找到它，我们给它起名叫 <code>file_name</code>。可以暂时想成“盒子标签”，但真正重要的是：左边是名字，右边是数据。</p></div>
       <div className="variable-equation"><div><code>file_name</code><b>变量名</b><span>你给数据起的英文名字</span></div><i>=</i><div><code>{`"sales.xlsx"`}</code><b>数据值</b><span>真正需要保存的文件名</span></div></div>
@@ -553,7 +552,7 @@ function DayOneFoundation() {
     </div>
     <div className="container-school">
       <div className="beginner-heading"><small>列表和字典为什么不是一回事？</small><h3>列表管“一批东西”，字典管“一个东西的多项说明”</h3></div>
-      <div className="container-compare"><article><mark>今天必须掌握</mark><h4>列表 <PronounceWord word="list" /></h4><code>{`["sales.xlsx", "photo.jpg"]`}</code><p>这里有两个角色相同的东西：它们都是文件名。方括号把它们按顺序放成一份清单。</p><div><span>[ ] → 一份列表</span><span>, → 分开两项</span><span>每个引号 → 一项文字</span></div></article><article className="optional"><mark>今天只看懂，不要求使用</mark><h4>字典 <PronounceWord word="dict" /></h4><code>{`{"name": "sales.xlsx", "type": "excel"}`}</code><p>这里描述的是同一个文件：它有名称，也有类型。花括号里是一组“说明名称 → 说明内容”。</p><div><span>{`{ } → 一份字典`}</span><span>: → 左边对应右边</span><span>, → 分开两项说明</span></div></article></div>
+      <div className="container-compare"><article><mark>本单元必须掌握</mark><h4>列表 <PronounceWord word="list" /></h4><code>{`["sales.xlsx", "photo.jpg"]`}</code><p>这里有两个角色相同的东西：它们都是文件名。方括号把它们按顺序放成一份清单。</p><div><span>[ ] → 一份列表</span><span>, → 分开两项</span><span>每个引号 → 一项文字</span></div></article><article className="optional"><mark>本单元只看懂，不要求使用</mark><h4>字典 <PronounceWord word="dict" /></h4><code>{`{"name": "sales.xlsx", "type": "excel"}`}</code><p>这里描述的是同一个文件：它有名称，也有类型。花括号里是一组“说明名称 → 说明内容”。</p><div><span>{`{ } → 一份字典`}</span><span>: → 左边对应右边</span><span>, → 分开两项说明</span></div></article></div>
       <p className="container-rule">如果你只是保存多个文件名，用列表；如果以后要记录一个文件的名称、类型和处理状态，再使用字典。第一天不把两者嵌套在一起。</p>
     </div>
     <div className="foundation-track">{dayOneSteps.map((item, index) => <button key={item.title} className={step === index ? "active" : ""} onClick={() => setStep(index)}><i>{index + 1}</i><span>{item.title}</span></button>)}</div>
@@ -568,10 +567,10 @@ function DayOneFoundation() {
 }
 
 const phases = [
-  { number: "01", days: "Day 1—5", title: "读懂 Python", description: "从变量、容器和函数开始，建立输入—处理—输出的程序思维。", color: "orange" },
-  { number: "02", days: "Day 6—7", title: "处理本地数据", description: "掌握 Excel 清洗、合并与结果报告，做出第一类办公自动化工具。", color: "green" },
-  { number: "03", days: "Day 8—12", title: "连接网络与网页", description: "学习 API、重试和浏览器自动化，让脚本能够处理线上任务。", color: "blue" },
-  { number: "04", days: "Day 13—14", title: "做成可靠项目", description: "加入命令行、数据库、测试和文档，完成可复现的毕业项目。", color: "purple" },
+  { number: "01", days: "第 1—5 天", title: "读懂 Python", description: "从变量、容器和函数开始，建立输入—处理—输出的程序思维。", color: "orange" },
+  { number: "02", days: "第 6—7 天", title: "处理本地数据", description: "掌握 Excel 清洗、合并与结果报告，做出第一类办公自动化工具。", color: "green" },
+  { number: "03", days: "第 8—12 天", title: "连接网络与网页", description: "学习 API、重试和浏览器自动化，让脚本能够处理线上任务。", color: "blue" },
+  { number: "04", days: "第 13—14 天", title: "做成可靠项目", description: "加入命令行、数据库、测试和文档，完成可复现的毕业项目。", color: "purple" },
 ];
 
 function CourseOverview({ completed, onStart }: { completed: number[]; onStart: (day: number) => void }) {
@@ -579,30 +578,30 @@ function CourseOverview({ completed, onStart }: { completed: number[]; onStart: 
   return (
     <main className="overview-page">
       <header className="overview-hero">
-        <nav><div className="brand overview-brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14天</small></div></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? "继续学习" : "开始第一课"} →</button></nav>
-        <div className="hero-copy"><span className="eyebrow">PYTHON AUTOMATION CAMP</span><h1>先看懂全貌，<br />再开始每天的学习。</h1><p>这不是零散的语法课。14天里，你会沿着一条明确路径，从第一个变量走到一套可运行、可重试、可复现的自动化项目。</p></div>
-        <div className="hero-stats"><div><strong>14</strong><span>天学习路径</span></div><div><strong>12</strong><span>个可运行成果</span></div><div><strong>50+</strong><span>练习与挑战</span></div><div><strong>{progress}%</strong><span>当前完成度</span></div></div>
+        <nav><div className="brand overview-brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14 个学习单元</small></div></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? "继续学习" : "开始第一课"} →</button></nav>
+        <div className="hero-copy"><span className="eyebrow">PYTHON AUTOMATION CAMP</span><h1>先看懂全貌，<br />再推进一个单元。</h1><p>这不是零散的语法课，也不要求连续学习。你可以按自己的节奏推进 14 个学习单元，从第一个变量走到一套可运行、可重试、可复现的自动化项目。</p></div>
+        <div className="hero-stats"><div><strong>14</strong><span>个学习单元</span></div><div><strong>12</strong><span>个可运行成果</span></div><div><strong>50+</strong><span>练习与挑战</span></div><div><strong>{progress}%</strong><span>当前完成度</span></div></div>
       </header>
 
       <section className="overview-section roadmap-section">
-        <div className="overview-heading"><div><span>学习地图</span><h2>四个阶段，逐步升级</h2></div><p>每个阶段都以上一阶段的代码为基础，不会突然跳到陌生项目。</p></div>
+        <div className="overview-heading"><div><span>学习地图</span><h2>四个阶段，逐步升级</h2></div><p>每个阶段都以上一阶段的代码为基础。可以隔天学习，回来后从“待学习”的单元继续。</p></div>
         <div className="phase-grid">{phases.map(phase => <article className={phase.color} key={phase.number}><div className="phase-top"><b>{phase.number}</b><span>{phase.days}</span></div><h3>{phase.title}</h3><p>{phase.description}</p></article>)}</div>
       </section>
 
       <section className="overview-section curriculum-section">
-        <div className="overview-heading"><div><span>完整课程表</span><h2>每天学什么、做出什么</h2></div><p>点击任意一天，可直接进入该课程。</p></div>
+        <div className="overview-heading"><div><span>完整课程表</span><h2>每个单元学什么、做出什么</h2></div><p>点击任意单元，可直接进入该课程；没有日历日期限制。</p></div>
         <div className="curriculum-table">
-          <div className="table-head"><span>天数</span><span>日期</span><span>课程主题</span><span>当日产出</span><span>强度</span><span>状态</span></div>
+          <div className="table-head"><span>单元</span><span>状态</span><span>课程主题</span><span>单元产出</span><span>建议量</span><span>进度</span></div>
           {lessons.map(item => <button className="table-row" key={item.day} onClick={() => onStart(item.day)}>
-            <span className="day-cell">D{String(item.day).padStart(2, "0")}</span><span>{item.date.split(" · ")[0]}</span><span><b>{item.title}</b><small>{item.goal}</small></span><span>{item.project}</span><span><i className={item.play ? "rest" : item.light ? "light" : "normal"}>{item.play ? "游玩日" : item.light ? "轻学习" : item.duration}</i></span><span>{completed.includes(item.day) ? <em className="status-done">已完成</em> : <em>待学习</em>}</span>
+            <span className="day-cell">第 {item.day} 天</span><span>{completed.includes(item.day) ? <em className="status-done">已完成</em> : <em>待学习</em>}</span><span><b>{item.title}</b><small>{item.goal}</small></span><span>{item.project}</span><span><i className={item.play ? "rest" : item.light ? "light" : "normal"}>{item.play ? "休息回忆" : item.light ? "轻学习" : item.duration}</i></span><span>{completed.includes(item.day) ? <em className="status-done">已通关</em> : <em>未开始</em>}</span>
           </button>)}
         </div>
       </section>
 
       <section className="overview-section method-section">
-        <div className="overview-heading"><div><span>每天如何学习</span><h2>一个固定的六步闭环</h2></div><p>先理解，再提取，最后做出成果。</p></div>
+        <div className="overview-heading"><div><span>单元如何学习</span><h2>一个固定的六步闭环</h2></div><p>先理解，再提取，最后做出成果；中间可以休息，不影响继续。</p></div>
         <div className="method-flow">{["精选小节视频","翻卡理解概念","即时游戏闯关","跟写并修改代码","完成 Boss 项目","费曼讲解复盘"].map((item, index) => <div key={item}><b>{index + 1}</b><span>{item}</span></div>)}</div>
-        <div className="overview-callout"><div><span>准备好了吗？</span><h3>今天只需要完成今天这一关。</h3><p>平台会自动保存视频、游戏、笔记和通关进度。</p></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? `继续 Day ${completed.length + 1}` : "进入 Day 1"}</button></div>
+        <div className="overview-callout"><div><span>准备好了吗？</span><h3>这次只需要完成当前这一关。</h3><p>平台会自动保存视频、游戏、笔记和通关进度。</p></div><button onClick={() => onStart(completed.length < 14 ? completed.length + 1 : 1)}>{completed.length ? `继续第 ${completed.length + 1} 天` : "进入第 1 天"}</button></div>
       </section>
     </main>
   );
@@ -685,18 +684,18 @@ export default function Home() {
   return (
     <main className="app-shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14天</small></div></div>
+        <div className="brand"><span className="brand-mark">Py</span><div><strong>自动化训练营</strong><small>零基础 · 14 个学习单元</small></div></div>
         <div className="progress-card">
           <div className="progress-head"><span>总体进度</span><strong>{progress}%</strong></div>
           <div className="progress-track"><i style={{ width: `${progress}%` }} /></div>
-          <small>{completed.length} / 14 天完成</small>
+          <small>{completed.length} / 14 个单元完成</small>
         </div>
         <button className="overview-link" onClick={() => setShowOverview(true)}><span>⌂</span><div><strong>课程总览</strong><small>课程表与学习地图</small></div></button>
         <nav aria-label="课程目录">
           {lessons.map(item => (
             <button key={item.day} className={`lesson-link ${activeDay === item.day ? "active" : ""} ${completed.includes(item.day) ? "done" : ""}`} onClick={() => setActiveDay(item.day)}>
               <span>{completed.includes(item.day) ? "✓" : String(item.day).padStart(2, "0")}</span>
-              <div><strong>{item.title}</strong><small>{item.date}</small></div>
+              <div><strong>{item.title}</strong><small>{completed.includes(item.day) ? "已完成" : "待学习"}</small></div>
             </button>
           ))}
         </nav>
@@ -704,18 +703,18 @@ export default function Home() {
 
       <section className="workspace">
         <header className="topbar">
-          <div><span className="eyebrow">DAY {lesson.day} · {lesson.level}</span><h1>{lesson.title}</h1><p>{lesson.date} · 预计 {lesson.duration}</p></div>
+          <div><span className="eyebrow">第 {lesson.day} 天 · {lesson.level}</span><h1>{lesson.title}</h1><p>{completed.includes(lesson.day) ? "已完成" : "待学习"} · 建议投入 {lesson.duration}</p></div>
           <div className="score-cluster"><div className="xp-pill">⚡ {xp} XP</div><div className="day-score"><strong>{exerciseDone}/{lesson.exercises.length}</strong><span>练习完成</span></div></div>
         </header>
 
         <section className={`mission ${lesson.play ? "play" : lesson.light ? "light" : ""}`}>
-          <div><span>今天只需要做到</span><h2>{lesson.goal}</h2></div>
+          <div><span>本单元只需要做到</span><h2>{lesson.goal}</h2></div>
           <div className="mission-tag">{lesson.play ? "轻松回忆" : lesson.light ? "低负担学习" : "输入 → 练习 → 项目"}</div>
         </section>
 
         <StudyAudio lesson={lesson} />
         <section className="panel video-link-panel primary-video-entry">
-          <div className="section-title"><span>▶</span><div><h2>第一步：今日超短视频</h2><p>进入当天课程后先看这里；每节只讲一个动作，按“必看 → 选看 → 官方参考”排列</p></div></div>
+          <div className="section-title"><span>▶</span><div><h2>第一步：本单元超短视频</h2><p>进入当前单元后先看这里；每节只讲一个动作，按“必看 → 选看 → 官方参考”排列</p></div></div>
           <CuratedLinks lesson={lesson} watched={watched.includes(lesson.day)} onComplete={() => setWatched(value => value.includes(lesson.day) ? value : [...value, lesson.day])} />
         </section>
         {lesson.day === 1 && <DayOneFoundation />}
@@ -727,8 +726,8 @@ export default function Home() {
             <section className="panel pycharm-panel">
               <div className="section-title"><span>⌘</span><div><h2>进入 PyCharm 真实实操</h2><p>网页负责学习引导，PyCharm 负责真正编写、运行和检查代码</p></div></div>
               {lesson.day === 1 ? <div className="pycharm-ready">
-                <div><small>DAY 1 工程已就绪</small><h3>文件清单统计器</h3><p>项目含有可运行的 <code>main.py</code>、4 项 TODO 和自动检查器。无需安装第三方库。</p><ol><li>下载并解压项目包</li><li>在 PyCharm 选择“文件 → 打开”</li><li>打开项目文件夹并运行 <code>day01/main.py</code></li><li>最后运行 <code>check_day01.py</code>，达到 4/4</li></ol></div>
-                <div className="pycharm-actions"><a href="/downloads/day01-pycharm-lab.zip" download>下载 Day 1 PyCharm 项目</a><span>本机学习目录已经创建，可以直接在 PyCharm 中继续。</span></div>
+                <div><small>第 1 天工程已就绪</small><h3>文件清单统计器</h3><p>项目含有可运行的 <code>main.py</code>、4 项 TODO 和自动检查器。无需安装第三方库。</p><ol><li>下载并解压项目包</li><li>在 PyCharm 选择“文件 → 打开”</li><li>打开项目文件夹并运行 <code>day01/main.py</code></li><li>最后运行 <code>check_day01.py</code>，达到 4/4</li></ol></div>
+                <div className="pycharm-actions"><a href="/downloads/day01-pycharm-lab.zip" download>下载第 1 天 PyCharm 项目</a><span>本机学习目录已经创建，可以直接在 PyCharm 中继续。</span></div>
               </div> : <div className="pycharm-coming"><b>本日工程正在匹配课程内容</b><span>通过检查后才会上线，避免只有空壳代码。</span></div>}
             </section>
 
@@ -752,11 +751,11 @@ export default function Home() {
 
             <section className="panel game-panel">
               <div className="section-title"><span>03</span><div><h2>快速闯关</h2><p>看完微课后立即提取记忆</p></div></div>
-              <h3>{lesson.day === 1 ? "前面四个小台阶组合起来，今天真正要完成什么？" : "今天最终需要完成哪个项目？"}</h3>
+              <h3>{lesson.day === 1 ? "前面四个小台阶组合起来，第 1 天真正要完成什么？" : "本单元最终需要完成哪个项目？"}</h3>
               <div className="answer-grid">
                 {quizOptions.map(option => <button key={option} className={`${answers[lesson.day] === option ? "selected" : ""} ${answers[lesson.day] && option === lesson.project ? "correct" : ""}`} onClick={() => { setAnswers({ ...answers, [lesson.day]: option }); if (option === lesson.project) triggerBurst(`quiz-${lesson.day}`); }}>{option}{burst === `quiz-${lesson.day}` && option === lesson.project && <ClickBurst label="答对了！" kind="confetti" />}</button>)}
               </div>
-              {answers[lesson.day] && <p className={`game-feedback ${quizCorrect ? "success" : "retry"}`}>{quizCorrect ? "回答正确！你已经抓住了今天的最终成果。+15 XP" : "再想一想：今天要交付的是一个可以运行的成果。"}</p>}
+              {answers[lesson.day] && <p className={`game-feedback ${quizCorrect ? "success" : "retry"}`}>{quizCorrect ? "回答正确！你已经抓住了本单元的最终成果。+15 XP" : "再想一想：本单元要交付的是一个可以运行的成果。"}</p>}
             </section>
 
             <section className="panel">
@@ -782,13 +781,13 @@ export default function Home() {
               <textarea value={feynman[lesson.day] ?? ""} onChange={e => setFeynman({ ...feynman, [lesson.day]: e.target.value })} placeholder="先写下你的口头讲解提纲：它解决什么问题？输入是什么？怎么处理？输出是什么？" />
             </section>
 
-            <button className="finish-button" disabled={!allDone} onClick={finishLesson}>{completed.includes(lesson.day) ? "这一天已经通关 ✓" : allDone ? "领取 100 XP，进入下一关" : "看完微课并完成全部游戏后解锁"}</button>
+            <button className="finish-button" disabled={!allDone} onClick={finishLesson}>{completed.includes(lesson.day) ? "这一单元已经通关 ✓" : allDone ? "领取 100 XP，进入下一关" : "看完微课并完成全部游戏后解锁"}</button>
           </div>
 
           <aside className="right-column">
             <section className="side-panel schedule">
-              <h3>今天的节奏</h3>
-              {lesson.play ? <ul><li><time>10:55</time><span>5分钟口头回忆</span></li><li><time>11:00</time><span>出发游玩</span></li><li><time>晚上</time><span>晚归直接休息</span></li></ul> : lesson.light ? <ul><li><time>10:00</time><span>复习30分钟</span></li><li><time>10:30</time><span>修复旧脚本45分钟</span></li><li><time>15:30</time><span>轻量整合45分钟</span></li><li><time>16:15</time><span>费曼讲解15分钟</span></li></ul> : <ul><li><time>10:00</time><span>复习＋新知识</span></li><li><time>10:35</time><span>小练习</span></li><li><time>21:10</time><span>项目实践</span></li><li><time>22:10</time><span>费曼讲解</span></li></ul>}
+              <h3>本单元节奏</h3>
+              {lesson.play ? <ul><li><time>回忆</time><span>5分钟口头回忆</span></li><li><time>休息</time><span>不写新代码</span></li><li><time>收尾</time><span>想不起来再翻卡核对</span></li></ul> : lesson.light ? <ul><li><time>复习</time><span>回看前面关键概念</span></li><li><time>修复</time><span>修改旧脚本中的问题</span></li><li><time>整合</time><span>轻量整合成一个小成果</span></li><li><time>讲解</time><span>用费曼法复述</span></li></ul> : <ul><li><time>复习</time><span>回忆前面相关知识</span></li><li><time>输入</time><span>看超短视频和概念卡</span></li><li><time>练习</time><span>完成小练习</span></li><li><time>项目</time><span>完成 Boss 项目和费曼讲解</span></li></ul>}
             </section>
 
             <section className="side-panel review">
@@ -799,7 +798,7 @@ export default function Home() {
 
             <section className="side-panel history">
               <h3>最近完成</h3>
-              {nextReview.length ? nextReview.map(item => <button key={item.day} onClick={() => setActiveDay(item.day)}><span>Day {item.day}</span>{item.title}</button>) : <p>完成第一课后，这里会形成你的复习队列。</p>}
+              {nextReview.length ? nextReview.map(item => <button key={item.day} onClick={() => setActiveDay(item.day)}><span>第 {item.day} 天</span>{item.title}</button>) : <p>完成第一课后，这里会形成你的复习队列。</p>}
             </section>
           </aside>
         </div>

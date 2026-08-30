@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Python 自动化训练营｜零基础 14 天学习平台",
+  title: "Python 自动化训练营｜零基础 14 个学习单元",
   description: "结合项目实践、费曼学习法与艾宾浩斯复习的零基础 Python 自动化课程。",
   openGraph: {
     title: "Python 自动化训练营",
-    description: "零基础 · 14 天，从第一个变量到可运行的自动化项目。",
+    description: "零基础 · 14 个学习单元，可按自己的节奏完成。",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Python 自动化训练营",
-    description: "零基础 · 14 天，从第一个变量到可运行的自动化项目。",
+    description: "零基础 · 14 个学习单元，可按自己的节奏完成。",
     images: ["/og.png"],
   },
   icons: {

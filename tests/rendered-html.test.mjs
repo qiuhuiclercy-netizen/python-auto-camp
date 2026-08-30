@@ -20,7 +20,7 @@ test("server-renders the finished Python course overview", async () => {
   const html = await response.text();
   assert.match(html, /Python 自动化训练营/);
   assert.match(html, /完整课程表/);
-  assert.match(html, /Day 1—5/);
+  assert.match(html, /第 1—5 天/);
   assert.match(html, /综合毕业项目/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });
