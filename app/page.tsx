@@ -475,6 +475,72 @@ const pronunciationGuide: Record<string, { speech: string; phonetic: string; chi
   len: { speech: "length", phonetic: "/leŋθ/", chinese: "长度；数量" },
 };
 
+type PronunciationVoiceProfile = "natural-female" | "clear-male" | "system";
+
+const pronunciationVoiceKey = "python-camp-pronunciation-voice";
+const voiceProfileNames: Record<Exclude<PronunciationVoiceProfile, "system">, string[]> = {
+  "natural-female": ["ava", "samantha", "aria", "jenny", "serena", "karen", "moira", "tessa", "google us english"],
+  "clear-male": ["daniel", "alex", "guy", "ryan", "tom", "oliver", "google uk english male"],
+};
+
+function selectEnglishVoice(voices: SpeechSynthesisVoice[], profile: PronunciationVoiceProfile) {
+  if (profile === "system") return null;
+  const englishVoices = voices.filter(voice => voice.lang.toLowerCase().startsWith("en"));
+  for (const preferredName of voiceProfileNames[profile]) {
+    const match = englishVoices.find(voice => voice.name.toLowerCase().includes(preferredName));
+    if (match) return match;
+  }
+  return englishVoices.find(voice => voice.lang.toLowerCase() === "en-us")
+    ?? englishVoices[0]
+    ?? null;
+}
+
+function PronunciationSettings() {
+  const [profile, setProfile] = useState<PronunciationVoiceProfile>("natural-female");
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [previewing, setPreviewing] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(pronunciationVoiceKey) as PronunciationVoiceProfile | null;
+    if (saved === "natural-female" || saved === "clear-male" || saved === "system") setProfile(saved);
+    const loadVoices = () => setVoices(window.speechSynthesis.getVoices());
+    loadVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+  }, []);
+
+  function changeProfile(next: PronunciationVoiceProfile) {
+    window.speechSynthesis.cancel();
+    setPreviewing(false);
+    setProfile(next);
+    localStorage.setItem(pronunciationVoiceKey, next);
+  }
+
+  function preview() {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("list, file, dictionary, Python");
+    utterance.lang = "en-US";
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
+    utterance.voice = selectEnglishVoice(window.speechSynthesis.getVoices(), profile);
+    utterance.onend = () => setPreviewing(false);
+    utterance.onerror = () => setPreviewing(false);
+    setPreviewing(true);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  const selectedVoice = selectEnglishVoice(voices, profile);
+  return <div className="pronunciation-settings">
+    <div><span>英文发音声线</span><small>{profile === "system" ? "使用浏览器默认声音" : selectedVoice ? `当前调用：${selectedVoice.name}` : "正在读取电脑里的英文声音"}</small></div>
+    <label><span className="sr-only">选择英文发音声线</span><select value={profile} onChange={event => changeProfile(event.target.value as PronunciationVoiceProfile)}>
+      <option value="natural-female">自然女声（推荐）</option>
+      <option value="clear-male">清晰男声</option>
+      <option value="system">系统默认</option>
+    </select></label>
+    <button type="button" className={previewing ? "active" : ""} onClick={preview}>{previewing ? "正在试听…" : "试听声音"}</button>
+  </div>;
+}
+
 function PronounceWord({ word }: { word: keyof typeof pronunciationGuide }) {
   const [speaking, setSpeaking] = useState(false);
   const guide = pronunciationGuide[word];
@@ -485,11 +551,11 @@ function PronounceWord({ word }: { word: keyof typeof pronunciationGuide }) {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(guide.speech);
     utterance.lang = "en-US";
-    utterance.rate = 0.72;
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
     const voices = window.speechSynthesis.getVoices();
-    utterance.voice = voices.find(voice => voice.lang.toLowerCase().startsWith("en-us"))
-      ?? voices.find(voice => voice.lang.toLowerCase().startsWith("en"))
-      ?? null;
+    const savedProfile = localStorage.getItem(pronunciationVoiceKey) as PronunciationVoiceProfile | null;
+    utterance.voice = selectEnglishVoice(voices, savedProfile ?? "natural-female");
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
     setSpeaking(true);
@@ -539,6 +605,7 @@ function DayOneFoundation() {
   return <section className="panel day-one-foundation">
     <div className="section-title"><span>00</span><div><h2>先别复制：看懂这 4 个小台阶</h2><p>每一步只增加一个新东西，并说明它和下一步的关系</p></div></div>
     <div className="day-one-why"><b>第 1 天到底在做什么？</b><span>显示一个文件名 → 保存它 → 把多个文件名放成清单 → 数出清单数量。最终成果只是这四步的组合，不是突然出现的新项目。</span></div>
+    <PronunciationSettings />
     <div className="variable-school">
       <div className="beginner-heading"><small>先认识数据与变量</small><h3>变量不是神秘的“容器”，它是指向一份数据的名字</h3><p>电脑里有一份文字 <code>{`"sales.xlsx"`}</code>。为了以后还能找到它，我们给它起名叫 <code>file_name</code>。可以暂时想成“盒子标签”，但真正重要的是：左边是名字，右边是数据。</p></div>
       <div className="variable-equation"><div><code>file_name</code><b>变量名</b><span>你给数据起的英文名字</span></div><i>=</i><div><code>{`"sales.xlsx"`}</code><b>数据值</b><span>真正需要保存的文件名</span></div></div>
